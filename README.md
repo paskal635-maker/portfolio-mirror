@@ -22,6 +22,7 @@
 | [**VibeBase**](./projects/vibebase.md) | Каталог vibe/AI-проектов | [Demo](https://vibehub-topaz.vercel.app) | Next.js, React, TypeScript, Prisma, PostgreSQL, Docker, GitHub Actions, Vercel |
 | [**Parser MSP**](./projects/parser-msp.md) | Письма → структура → МойСклад (SaaS) | — (по запросу) | Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, React, Vite, Docker |
 | [**TradeSystem**](./projects/trade-system.md) | Paper trading + AI agents + operator UI | Paper / local | Python, FastAPI, LangGraph, React, Vite, pytest, GitHub Actions |
+| [**Jobfinder**](./projects/jobfinder.md) | Telegram-заказы → LLM-фильтр → личное DM | — (нет публичного URL) | Python, Telegram Bot API, DeepSeek, NiceGUI, SQLite, GitHub Actions, Playwright |
 
 ---
 
@@ -45,13 +46,19 @@
 **AI-практика:** LLM только advisory; ордера и лимиты — за детерминированными гейтами.  
 **Исходники private** · paper demo / walkthrough по запросу
 
+### 4. Jobfinder
+Автопоиск фриланс-заказов в Telegram → LLM-проверка → личное DM с карточкой и черновиком отклика.  
+**Роль:** Python automation + AI-filter + NiceGUI ops + Actions cron.  
+**AI-практика:** DeepSeek скорит заказы и черновит отклик; отправка только владельцу (fail-closed).  
+**Нет публичного URL** · **исходники private** · walkthrough / invite по запросу
+
 ---
 
 ## Как получить доступ глубже
 
 1. **Этот репозиторий / витрина** — публично, без кода продуктов.  
 2. **Live demo VibeBase** — без логина: https://vibehub-topaz.vercel.app  
-3. **Zoom / screen share** — 15–20 мин walkthrough по любому из трёх.  
+3. **Zoom / screen share** — 15–20 мин walkthrough по любому из четырёх.  
 4. **Invite collaborator** (read) на конкретный private репо — временно, под NDA/по запросу.  
 5. **Test task** компании — предпочтительный формат «гипотеза → кликабельный результат».
 

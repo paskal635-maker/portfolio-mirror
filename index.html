@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Никита Ажгибесов — AI-first Fullstack · Portfolio Mirror</title>
-  <meta name="description" content="Публичная витрина проектов без исходников: VibeBase, Parser MSP, TradeSystem." />
+  <meta name="description" content="Публичная витрина проектов без исходников: VibeBase, Parser MSP, TradeSystem, Jobfinder." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -108,7 +108,7 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 1rem;
       padding: 1.5rem 0 3.5rem;
     }
@@ -129,6 +129,7 @@
     .card:nth-child(1) { animation-delay: 0.18s; }
     .card:nth-child(2) { animation-delay: 0.26s; }
     .card:nth-child(3) { animation-delay: 0.34s; }
+    .card:nth-child(4) { animation-delay: 0.42s; }
     .card h2 {
       margin: 0;
       font-family: Manrope, sans-serif;
@@ -194,7 +195,7 @@
       <div class="eyebrow">AI-first Fullstack · витрина без исходников</div>
       <h1>Никита Ажгибесов</h1>
       <p class="lead">
-        Три end-to-end MVP: каталог, AI-парсер писем и paper-trading с agent-гейтами.
+        Четыре end-to-end MVP: каталог, AI-парсер писем, paper-trading с agent-гейтами и автопоиск заказов в Telegram.
         Здесь — что сделано, стек на уровне названий и demo. Код продуктов остаётся private.
       </p>
       <div class="cta">
@@ -257,6 +258,22 @@
         <div class="links">
           <a href="./projects/trade-system.md">Карточка</a>
           <span style="color:var(--muted)">paper demo / исходники — по запросу</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Jobfinder</h2>
+        <p class="meta">Telegram-заказы → LLM-фильтр → личное DM с карточкой и черновиком отклика.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
+          <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span>
+          <span class="tag">Playwright</span>
+        </div>
+        <p class="role"><strong>Роль:</strong> Python automation + AI-filter + NiceGUI ops</p>
+        <p class="ai">AI: DeepSeek скорит заказы и черновит отклик; DM только владельцу (fail-closed).</p>
+        <div class="links">
+          <a href="./projects/jobfinder.md">Карточка</a>
+          <span style="color:var(--muted)">нет публичного URL · исходники private</span>
         </div>
       </article>
     </section>
