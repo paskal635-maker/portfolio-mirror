@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jobfinder — демо агента вакансий</title>
+  <meta name="description" content="Статическая иллюстрация: синтетический заказ проходит фильтр и превращается в карточку владельцу. Без сети и без секретов." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0b1210;
+      --ink: #e8f2ec;
+      --muted: #9bb5a8;
+      --line: rgba(232, 242, 236, 0.12);
+      --accent: #ff7a18;
+      --accent-2: #3dd6c6;
+      --card: rgba(18, 32, 26, 0.72);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 480px at 12% -10%, rgba(255, 122, 24, 0.22), transparent 60%),
+        radial-gradient(800px 520px at 90% 0%, rgba(61, 214, 198, 0.14), transparent 55%),
+        linear-gradient(180deg, var(--bg0), #07100d 48%, #0a1411);
+      min-height: 100vh;
+    }
+    a { color: var(--accent-2); }
+    .wrap { width: min(880px, calc(100% - 2rem)); margin: 0 auto; padding-bottom: 3rem; }
+    header { padding: 1.25rem 0 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -0.03em; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 0.9rem; flex-wrap: wrap; font-size: 0.92rem; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover { color: var(--ink); }
+    h1 {
+      margin: 1.6rem 0 0.6rem;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.05;
+    }
+    .lead { color: var(--muted); max-width: 40rem; line-height: 1.5; }
+    .notice {
+      margin: 1rem 0 0;
+      padding: 0.75rem 0.9rem;
+      border: 1px dashed rgba(255,122,24,0.45);
+      border-radius: 12px;
+      color: #ffd2ad;
+      background: rgba(255,122,24,0.08);
+      font-size: 0.92rem;
+    }
+    .layout { display: grid; gap: 1rem; margin-top: 1.4rem; }
+    @media (min-width: 800px) { .layout { grid-template-columns: 1fr 1fr; } }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.05rem 1.15rem;
+    }
+    h2 { margin: 0 0 0.6rem; font-family: Manrope, sans-serif; font-size: 1.05rem; }
+    .vacancy { white-space: pre-wrap; color: var(--muted); line-height: 1.45; margin: 0; }
+    button {
+      margin-top: 0.9rem;
+      border: 0;
+      border-radius: 999px;
+      padding: 0.7rem 1.1rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #1a0d04;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #ff8d3b; }
+    button[disabled] { opacity: 0.7; cursor: default; }
+    ol { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.55rem; }
+    li { color: var(--muted); }
+    li strong { color: var(--ink); }
+    li[hidden] { display: none; }
+    .card-out {
+      margin-top: 1rem;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #101916;
+      padding: 1rem 1.05rem;
+      line-height: 1.45;
+    }
+    .card-out[hidden] { display: none; }
+    .card-out h3 { margin: 0 0 0.45rem; font-family: Manrope, sans-serif; }
+    .draft {
+      margin: 0.7rem 0 0;
+      padding: 0.7rem 0.8rem;
+      border-radius: 10px;
+      background: rgba(0,0,0,0.28);
+      white-space: pre-wrap;
+    }
+    footer { margin-top: 1.4rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Паскаль <span>Ель</span> · Jobfinder</div>
+      <nav>
+        <a href="../../index.html">Витрина</a>
+        <a href="../../projects/jobfinder.md">Карточка</a>
+        <a href="../../one-pager.md">One-pager</a>
+      </nav>
+    </header>
+    <h1>Демо агента вакансий</h1>
+    <p class="lead">
+      Иллюстрация контура Jobfinder на выдуманном заказе. Кнопка ничего не отправляет:
+      ни в Telegram, ни на площадку, ни в модель.
+    </p>
+    <p class="notice">Синтетические данные. Живой бот и панель остаются приватными; панель слушает только 127.0.0.1.</p>
+
+    <div class="layout">
+      <article>
+        <h2>Входящий заказ</h2>
+        <p class="vacancy" id="vacancy">Лендинг услуги на Django
+
+Нужен одностраничник: форма заявки, адаптив, деплой. Срок — неделя.
+Бюджет 25000 ₽. Источник в примере: hh.</p>
+        <button type="button" id="run">Прогнать агента</button>
+      </article>
+      <article>
+        <h2>Шаги</h2>
+        <ol id="steps">
+          <li id="step-dict"><strong>Словарь.</strong> Текст похож на лендинг и не попадает в исключения профиля — заказ проходит дальше.</li>
+          <li id="step-llm" hidden><strong>Оценка.</strong> Соответствие профилю Python / Django высокое. Сложность: Лёгкое. Черновик готовится, но не отправляется.</li>
+          <li id="step-dm" hidden><strong>Доставка.</strong> Карточка ушла бы только владельцу. На площадку агент не пишет.</li>
+        </ol>
+      </article>
+    </div>
+
+    <section class="card-out" id="card" hidden aria-live="polite">
+      <h3>🎯 Лендинг услуги на Django</h3>
+      <div>⚡️ Сложность: <strong>Лёгкое</strong></div>
+      <div>💰 Бюджет: 25000 RUB</div>
+      <div>📂 Источник: hh</div>
+      <div>🔗 Открыть заказ — в примере ссылка не ведёт на живую вакансию</div>
+      <pre class="draft">✏️ Черновик отклика:
+Здравствуйте. Могу собрать лендинг на Django: форма, адаптив, деплой.
+Ориентир — 5–7 дней, фикс 25000 ₽. Напишите, если актуально.</pre>
+    </section>
+    <footer>Jobfinder · публичная витрина без исходников. Отклик на реальный заказ всегда отправляет человек.</footer>
+  </div>
+  <script>
+    const button = document.getElementById("run");
+    const steps = ["step-dict", "step-llm", "step-dm"];
+    button.addEventListener("click", () => {
+      button.disabled = true;
+      button.textContent = "Идёт иллюстрация…";
+      steps.forEach((id, index) => {
+        window.setTimeout(() => {
+          document.getElementById(id).hidden = false;
+          if (index === steps.length - 1) {
+            document.getElementById("card").hidden = false;
+            button.textContent = "Готово — карточка только владельцу";
+          }
+        }, 450 * (index + 1));
+      });
+    });
+  </script>
+</body>
+</html>
