@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Никита Ажгибесов — AI-first Fullstack · Portfolio Mirror</title>
-  <meta name="description" content="Публичная витрина проектов без исходников: VibeBase, Parser MSP, TradeSystem, Jobfinder." />
+  <meta name="description" content="Публичная витрина: VibeBase, Parser MSP, TradeSystem, Jobfinder и демо AI-агента." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -186,7 +186,8 @@
       <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
       <nav>
         <a href="#projects">Проекты</a>
-        <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <a href="./one-pager.md">О себе</a>
+        <a href="./demos/vacancy-agent/README.md">Агент</a>
         <a href="https://github.com/paskal635-maker" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
@@ -195,16 +196,15 @@
       <div class="eyebrow">AI-first Fullstack · витрина без исходников</div>
       <h1>Никита Ажгибесов</h1>
       <p class="lead">
-        Четыре end-to-end MVP: каталог, AI-парсер писем, paper-trading с agent-гейтами и автопоиск заказов в Telegram.
-        Здесь — что сделано, стек на уровне названий и demo. Код продуктов остаётся private.
+        Каталог, парсер писем, paper-trading и конвейер Jobfinder. Для отклика на Python/AI-автоматизацию открыты схема Jobfinder и учебный агент с логом шагов. Код продуктов остаётся private.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Открыть VibeBase demo</a>
-        <a class="btn btn-ghost" href="#access">Как посмотреть исходники</a>
+        <a class="btn btn-primary" href="./projects/jobfinder.md">Карточка Jobfinder</a>
+        <a class="btn btn-ghost" href="./one-pager.md">Текст для HH</a>
       </div>
       <p class="notice">
-        Исходники private; по запросу — Zoom walkthrough, временный invite collaborator или test task.
-        В витрине нет схем БД, промптов, ключей и бизнес-логики.
+        Исходники продуктов private. Схема Jobfinder и учебный агент открыты в этом репозитории.
+        Ключей, списков чатов и промптов здесь нет.
       </p>
     </section>
 
@@ -263,25 +263,41 @@
 
       <article class="card">
         <h2>Jobfinder</h2>
-        <p class="meta">Telegram-заказы → LLM-фильтр → личное DM с карточкой и черновиком отклика.</p>
+        <p class="meta">Источники → SQLite → фильтр DeepSeek → карточка в Telegram только владельцу.</p>
+        <img src="./assets/jobfinder-panel.svg" alt="Схема панели Jobfinder: вкладки Status, Orders, Secrets, Config, Logs. Это схема по коду, не снимок экрана." width="960" height="560" style="width:100%;height:auto;border-radius:12px;border:1px solid var(--line)" />
         <div class="tags">
-          <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
-          <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span>
-          <span class="tag">Playwright</span>
+          <span class="tag">Python</span><span class="tag">aiogram</span><span class="tag">DeepSeek</span>
+          <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">pytest</span>
+          <span class="tag">GitHub Actions</span>
         </div>
-        <p class="role"><strong>Роль:</strong> Python automation + AI-filter + NiceGUI ops</p>
-        <p class="ai">AI: DeepSeek скорит заказы и черновит отклик; DM только владельцу (fail-closed).</p>
+        <p class="role"><strong>Роль:</strong> Python-автоматизация, LLM-фильтр, панель на 127.0.0.1</p>
+        <p class="ai">AI: DeepSeek оценивает заказ и черновик. Сообщение уходит только владельцу.</p>
         <div class="links">
-          <a href="./projects/jobfinder.md">Карточка</a>
-          <span style="color:var(--muted)">нет публичного URL · исходники private</span>
+          <a href="./projects/jobfinder.md">Архитектура и пример карточки</a>
+          <span style="color:var(--muted)">исходники private</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Vacancy agent</h2>
+        <p class="meta">Один граф LangGraph, два инструмента, лог «задача → шаги → результат». Код в этом репозитории.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">httpx</span>
+          <span class="tag">pytest</span><span class="tag">GitHub Actions</span>
+        </div>
+        <p class="role"><strong>Роль:</strong> учебный агент под вакансии AI-agent, без ключей в репозитории</p>
+        <p class="ai">AI: правило решает, заметка модели опциональна и решение не подменяет.</p>
+        <div class="links">
+          <a href="./demos/vacancy-agent/README.md">Код и пример лога</a>
+          <a href="./one-pager.md">One-pager</a>
         </div>
       </article>
     </section>
 
     <footer id="access">
-      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · +79920078448 · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+      <div><strong>Контакт:</strong> Паскаль Ель · Telegram <a href="https://t.me/Nickadrenalin">@Nickadrenalin</a> · +79920078448 · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
       <div><strong>Глубже:</strong> 1) эта витрина → 2) live demo VibeBase → 3) Zoom walkthrough → 4) invite collaborator (read) → 5) test task компании.</div>
-      <div><strong>Скрыто намеренно:</strong> код, схемы БД, промпты, секреты, детальная архитектура trading-системы.</div>
+      <div><strong>Скрыто намеренно:</strong> код продуктов, схемы БД, промпты, секреты, детальная архитектура TradeSystem. Схема Jobfinder — в карточке проекта.</div>
     </footer>
   </div>
 </body>

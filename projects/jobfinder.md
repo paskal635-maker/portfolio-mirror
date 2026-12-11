@@ -1,26 +1,95 @@
 # Jobfinder
 
-> Автопоиск фриланс-заказов в Telegram (и опциональных площадках) → LLM-проверка → личное DM с карточкой и черновиком отклика.
+Конвейер для своего поиска заказов: источники → SQLite → фильтр DeepSeek → карточка в Telegram **только владельцу**. Отклик человек отправляет сам.
 
-## Demo
-- **Live URL:** нет публичного URL (*локальная NiceGUI-панель + GitHub Actions cron*)  
-- **Исходники:** private (`paskal635-maker/jobfinder`) — walkthrough / invite по запросу
+Публичного URL панели нет: NiceGUI слушает `127.0.0.1`. Исходники private (`paskal635-maker/jobfinder`), потому что рядом лежат allow-list чатов, сессия и ключи. Ниже — то, что можно показать рекрутеру без этих данных.
 
-## Стек (названия)
-Python · Telegram Bot API · DeepSeek · NiceGUI · SQLite · GitHub Actions · Playwright · pytest · httpx
+## Архитектура
 
-## UI (описание без исходников)
-- Collector по расписанию: allow-list чатов → словарь/фильтр → LLM → SQLite  
-- Notifier шлёт карточки **только** владельцу; отклик пользователь отправляет вручную  
-- Локальная NiceGUI-панель: статус, заказы, секреты/config, логи DRY_RUN HEALTH
+```mermaid
+flowchart LR
+  sources["Источники: Telegram Bot API и опционально официальный API hh.ru"] --> collector["collector.py"]
+  collector --> gate["Словарь, бюджет, guardrails"]
+  gate --> llm["DeepSeek: оценка и черновик"]
+  llm --> db[("SQLite")]
+  db --> notifier["notifier.py"]
+  notifier --> owner["Telegram только владельцу"]
+  db --> ui["NiceGUI на 127.0.0.1"]
+  cron["GitHub Actions по расписанию"] --> collector
+  cron --> notifier
+```
 
-## Роль автора
-Python automation + AI-filter + ops: collector/notifier, guardrails, Actions cron, локальная панель.
+| Часть | Что делает |
+| --- | --- |
+| `collector.py` | Собирает сообщения и вакансии, режет шум до модели, пишет SQLite |
+| `llm.py` | DeepSeek оценивает текст и черновик отклика. Дневной потолок расхода |
+| `notifier.py` | HTML-карточка. Отправка разрешена только на id владельца |
+| `guardrails.py` | Лимит чатов и сообщений за прогон. Чужому chat id отправка не проходит |
+| `dashboard.py` | Локальная панель: статус, заказы, конфиг, логи |
+| Actions | Два шага в одном workflow: collector, затем notifier. База уезжает артефактом между прогонами. Отдельный workflow `Tests` гоняет pytest |
 
-## AI-практика (одна фраза)
-DeepSeek скорит заказы и черновит отклик; отправка только владельцу, DRY_RUN fail-closed и owner-only guardrails.
+Опциональные площадки в коде выключены, пока их явно не включат. Автооткликов нет.
 
-## Честность
-- Публичного demo URL **нет** — прогон через private Actions / локальную панель.  
-- Репо остаётся **private** (чаты, секреты и логи не для public).  
-- Бот не пишет от имени пользователя сторонним людям.
+## Панель NiceGUI
+
+Тёмная страница, заголовок «Jobfinder», подпись «Вариант A · только владелец · локальная панель». Пять вкладок из кода: **Status**, **Orders**, **Secrets**, **Config**, **Logs**.
+
+- **Status** — счётчики SQLite, локальный флаг DRY_RUN, последние прогоны Actions, кнопки Pre-flight и Health Check, ручной запуск workflow.
+- **Orders** — карточки из локальной базы: статус, площадка, заголовок, текст, черновик.
+- **Secrets** — запись в локальный `.env`. В лог попадают имена ключей, не значения. Эту вкладку на схему не выносил.
+- **Config** — профиль навыков и allow-list чатов.
+- **Logs** — буфер и разбор строк `DRY_RUN SUMMARY` / `DRY_RUN HEALTH`.
+
+Порт по умолчанию в коде — `8080`, хост — `127.0.0.1`.
+
+![Схема панели Jobfinder](../assets/jobfinder-panel.svg)
+
+Подпись на схеме: это рисунок по коду `dashboard.py`, не снимок работающего окна.
+
+## Пример карточки
+
+Форма совпадает с `notifier.format_card`: заголовок, сложность, бюджет, источник, ссылка, текст, черновик. Текст ниже синтетический, id вакансии не подставлен.
+
+```text
+🎯 Python-бот для заявок
+⚡️ Сложность: Лёгкое
+💰 Бюджет: 15000 RUB
+📂 Источник: hh
+🔗 Открыть заказ → https://hh.ru/vacancy/<id>
+
+Удалённая задача: Telegram-бот на Python, приём заявки и уведомление владельцу. Письменное ТЗ.
+
+✏️ Черновик отклика:
+Здравствуйте. Могу собрать бота: приём заявки, запись, уведомление владельцу. Уточню поля и куда слать сообщение. Отклик отправлю сам.
+```
+
+Поля из текста заказа экранируются, прежде чем попасть в HTML Telegram.
+
+## GitHub Actions
+
+На `main` workflow **Tests** (pytest на Python 3.12) завершился успешно: прогон **#37**, 8 декабря 2026, 22:00 по Екатеринбургу. Страница Actions у private-репозитория снаружи не открывается, поэтому бейдж сюда не ставлю.
+
+Рядом живёт cron-workflow: collector, затем notifier. В режиме DRY_RUN уведомление в Telegram не уходит. Живой режим шлёт карточку только владельцу.
+
+Публичный зелёный прогон, который можно открыть без инвайта, — workflow `Tests` этого репозитория: он гоняет демо агента из [`demos/vacancy-agent`](../demos/vacancy-agent/README.md).
+
+![Tests](https://github.com/paskal635-maker/portfolio-mirror/actions/workflows/tests.yml/badge.svg)
+
+## Что проверено по коду и API
+
+11 декабря 2026, по репозиторию `jobfinder` на `main`:
+
+- вкладки и адрес панели — в `dashboard.py` (шапка, пять вкладок, `127.0.0.1`);
+- состав карточки — функция `format_card` в `notifier.py`;
+- отправка не-владельцу обрывается в `guardrails`;
+- workflow Tests #37 — `conclusion: success`.
+
+Панель на машине в этом проходе не открывалась: ключи остаются в локальном `.env`.
+
+## Стек
+
+Python · aiogram · httpx · DeepSeek · NiceGUI · SQLite · pytest · GitHub Actions · Playwright выключен, пока площадку не включили явно
+
+## Роль
+
+Python-автоматизация, фильтр на LLM, локальная операционная панель, cron в Actions. Формат работы: remote, письменное ТЗ, уведомления себе, без автоотклика.
