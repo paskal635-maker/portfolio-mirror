@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title desc">
+  <title id="title">Схема локальной панели Jobfinder</title>
+  <desc id="desc">Схема по коду dashboard.py: вкладки Status, Orders, Secrets, Config, Logs. Это не снимок экрана. Секреты на схему не вынесены.</desc>
+  <rect width="960" height="560" rx="18" fill="#0f172a"/>
+  <rect x="24" y="20" width="912" height="44" rx="10" fill="#1e293b"/>
+  <circle cx="48" cy="42" r="6" fill="#f87171"/>
+  <circle cx="68" cy="42" r="6" fill="#fbbf24"/>
+  <circle cx="88" cy="42" r="6" fill="#34d399"/>
+  <text x="112" y="48" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Jobfinder</text>
+  <text x="200" y="48" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Вариант A · только владелец · 127.0.0.1</text>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">
+    <rect x="24" y="80" width="110" height="36" rx="8" fill="#2563eb"/>
+    <text x="48" y="103" fill="#ffffff" font-weight="700">Status</text>
+    <rect x="142" y="80" width="110" height="36" rx="8" fill="#1e293b"/>
+    <text x="168" y="103" fill="#cbd5e1">Orders</text>
+    <rect x="260" y="80" width="110" height="36" rx="8" fill="#1e293b"/>
+    <text x="284" y="103" fill="#cbd5e1">Secrets</text>
+    <rect x="378" y="80" width="110" height="36" rx="8" fill="#1e293b"/>
+    <text x="404" y="103" fill="#cbd5e1">Config</text>
+    <rect x="496" y="80" width="100" height="36" rx="8" fill="#1e293b"/>
+    <text x="526" y="103" fill="#cbd5e1">Logs</text>
+  </g>
+  <rect x="24" y="132" width="912" height="360" rx="12" fill="#111827" stroke="#334155"/>
+  <text x="48" y="168" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="18" font-weight="700">Сводка</text>
+  <text x="48" y="200" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15">DRY_RUN: ON · записи в SQLite: accepted, pending_notify, notified</text>
+  <text x="48" y="228" fill="#86efac" font-family="ui-monospace, ui-monospace, monospace" font-size="14">Actions · последний run: success</text>
+  <text x="48" y="256" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">Pre-flight и Health Check пишут PASS/FAIL, значения ключей в лог не попадают</text>
+  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">
+    <rect x="48" y="284" width="120" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="74" y="306" fill="#e2e8f0">Обновить</text>
+    <rect x="180" y="284" width="170" height="34" rx="8" fill="#2563eb"/>
+    <text x="196" y="306" fill="#ffffff">Запустить Actions</text>
+    <rect x="362" y="284" width="120" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="386" y="306" fill="#e2e8f0">Pre-flight</text>
+    <rect x="494" y="284" width="140" height="34" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="514" y="306" fill="#86efac">Health Check</text>
+  </g>
+  <text x="48" y="360" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Orders</text>
+  <rect x="48" y="376" width="860" height="86" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="68" y="406" fill="#e2e8f0" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14">#id · pending_notify · hh · заголовок заказа</text>
+  <text x="68" y="432" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Короткий текст и черновик отклика. Уведомление уходит только владельцу.</text>
+  <text x="48" y="524" fill="#94a3b8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Схема по коду dashboard.py, не снимок экрана. Вкладка Secrets на схему не вынесена.</text>
+</svg>

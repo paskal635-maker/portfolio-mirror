@@ -11,7 +11,21 @@
 | **Телефон** | +79920078448 |
 | **Live demo** | [VibeBase → vibehub-topaz.vercel.app](https://vibehub-topaz.vercel.app) |
 
-> **Исходники private.** По запросу рекрутера/компании: Zoom walkthrough, временный invite collaborator, или test task. Этот репозиторий намеренно **без** бизнес-логики, схем БД, промптов и секретов.
+> **Исходники продуктов private.** По запросу рекрутера: Zoom walkthrough, временный invite collaborator или test task. В витрине нет ключей, allow-list чатов и промптов. Схема Jobfinder и учебный агент ниже — публичные.
+
+## Ссылки для отклика
+
+Короткий текст для поля «О себе» лежит в [one-pager.md](./one-pager.md). Три адреса:
+
+| Куда | URL |
+| --- | --- |
+| Витрина | https://github.com/paskal635-maker/portfolio-mirror |
+| Jobfinder: архитектура, схема панели, пример карточки | https://github.com/paskal635-maker/portfolio-mirror/blob/main/projects/jobfinder.md |
+| Агент: задача → шаги → результат | https://github.com/paskal635-maker/portfolio-mirror/tree/main/demos/vacancy-agent |
+
+Telegram: [@Nickadrenalin](https://t.me/Nickadrenalin). Формат: 40–45 ч/нед, remote, письменное ТЗ, мало созвонов.
+
+![Tests](https://github.com/paskal635-maker/portfolio-mirror/actions/workflows/tests.yml/badge.svg)
 
 ---
 
@@ -22,7 +36,8 @@
 | [**VibeBase**](./projects/vibebase.md) | Каталог vibe/AI-проектов | [Demo](https://vibehub-topaz.vercel.app) | Next.js, React, TypeScript, Prisma, PostgreSQL, Docker, GitHub Actions, Vercel |
 | [**Parser MSP**](./projects/parser-msp.md) | Письма → структура → МойСклад (SaaS) | — (по запросу) | Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, React, Vite, Docker |
 | [**TradeSystem**](./projects/trade-system.md) | Paper trading + AI agents + operator UI | Paper / local | Python, FastAPI, LangGraph, React, Vite, pytest, GitHub Actions |
-| [**Jobfinder**](./projects/jobfinder.md) | Telegram-заказы → LLM-фильтр → личное DM | — (нет публичного URL) | Python, Telegram Bot API, DeepSeek, NiceGUI, SQLite, GitHub Actions, Playwright |
+| [**Jobfinder**](./projects/jobfinder.md) | Источники → SQLite → DeepSeek → DM владельцу | схема панели, панель на 127.0.0.1 | Python, aiogram, DeepSeek, NiceGUI, SQLite, pytest, GitHub Actions |
+| [**Vacancy agent**](./demos/vacancy-agent/README.md) | 1 граф LangGraph, 2 tool, лог шагов | код в этом репозитории | Python, LangGraph, httpx, pytest, GitHub Actions |
 
 ---
 
@@ -47,10 +62,14 @@
 **Исходники private** · paper demo / walkthrough по запросу
 
 ### 4. Jobfinder
-Автопоиск фриланс-заказов в Telegram → LLM-проверка → личное DM с карточкой и черновиком отклика.  
-**Роль:** Python automation + AI-filter + NiceGUI ops + Actions cron.  
-**AI-практика:** DeepSeek скорит заказы и черновит отклик; отправка только владельцу (fail-closed).  
-**Нет публичного URL** · **исходники private** · walkthrough / invite по запросу
+Источники → SQLite → фильтр DeepSeek → карточка в Telegram только владельцу. Отклик отправляет человек.  
+**Роль:** Python-автоматизация, LLM-фильтр, NiceGUI на localhost, cron в Actions.  
+**AI-практика:** модель пишет оценку и черновик; отправка разрешена только владельцу.  
+**Панель:** `127.0.0.1`. **Исходники private.** Карточка для рекрутера: [projects/jobfinder.md](./projects/jobfinder.md).
+
+### 5. Vacancy agent
+Учебный агент в этом репозитории: LangGraph, `http_get` + `match_profile`, лог «задача → шаги → результат». Ключ для заметки модели не нужен, чтобы прогнать пример.  
+**Код:** [demos/vacancy-agent](./demos/vacancy-agent/README.md).
 
 ---
 
@@ -69,7 +88,8 @@
 - Исходный код приложений  
 - Схемы БД, миграции, внутренние API-контракты  
 - Промпты, ключи, `.env`, платежные/OAuth секреты  
-- Детальная архитектура / adversarial surface trading-системы  
+- Детальная архитектура и поверхность TradeSystem  
+- Схема конвейера Jobfinder опубликована отдельно: [projects/jobfinder.md](./projects/jobfinder.md)  
 
 Стек указан **на уровне названий технологий** — достаточно для скрининга, недостаточно для копирования продукта.
 
