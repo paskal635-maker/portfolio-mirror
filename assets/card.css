@@ -92,7 +92,16 @@ nav a:hover { color: var(--ink); }
   color: var(--muted); font-size: 0.92rem; line-height: 1.45;
 }
 .role { margin: 0; font-size: 0.95rem; color: var(--muted); }
-.links { display: flex; flex-wrap: wrap; gap: 0.7rem; padding-top: 0.3rem; font-size: 0.95rem; }
+.links { display: flex; flex-wrap: wrap; gap: 0.7rem; padding-top: 0.3rem; font-size: 0.95rem; align-items: center; }
+.links a.shell {
+  color: #1a0d04;
+  background: var(--accent);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-weight: 600;
+}
+.links a.shell:hover { background: #ff8d3b; color: #1a0d04; }
 footer {
   border-top: 1px solid var(--line);
   padding: 1.2rem 0 2.2rem;

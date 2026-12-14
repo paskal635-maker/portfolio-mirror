@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meshatter — mesh-оболочка</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Karla:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#140e1c; --ink:#f8eef8; --moss:#8ee09a; --mag:#ff5d9a; --mute:#b9a4c4; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:
+      radial-gradient(500px 300px at 10% 0%, rgba(255,93,154,.2), transparent 60%),
+      radial-gradient(400px 280px at 90% 80%, rgba(142,224,154,.12), transparent 55%), var(--bg);
+      color: var(--ink); font-family: Karla, sans-serif; min-height:100vh; }
+    header { display:flex; justify-content:space-between; padding:1rem 1.2rem; }
+    h1 { font-family: Fraunces, serif; margin:0; }
+    a { color: var(--moss); }
+    .note { margin: 0 1.2rem .6rem; color: var(--mute); }
+    .wrap { display:grid; grid-template-columns: 1.2fr .8fr; gap:1rem; padding: 0 1.2rem 1.4rem; }
+    svg { width:100%; height: 520px; background: rgba(255,255,255,.02); border-radius: 28px; }
+    .node { cursor:pointer; }
+    .node circle { fill:#24182e; stroke: var(--mag); stroke-width:2; }
+    .node.on circle { fill: #3a2040; stroke: var(--moss); }
+    .node text { fill: var(--ink); font-size: 13px; font-family: Karla, sans-serif; }
+    line.edge { stroke: rgba(255,93,154,.45); stroke-width: 1.5; }
+    line.hop { stroke: var(--moss); stroke-width: 3; }
+    .thread { background: rgba(20,12,28,.8); border-radius: 24px; padding: 1rem; display:flex; flex-direction:column; min-height: 520px; }
+    .msgs { flex:1; overflow:auto; }
+    .msg { background:#2a1c34; padding:.55rem .7rem; border-radius: 14px; margin:.4rem 0; }
+    .msg.me { background:#1d3324; margin-left: 18%; }
+    textarea { width:100%; min-height: 70px; border-radius: 12px; border:1px solid #4a3558; background:#120c18; color: var(--ink); padding:.6rem; font: inherit; }
+    button { margin-top:.5rem; background: var(--mag); color:#1a0810; border:0; border-radius: 999px; padding:.55rem .9rem; font-weight:700; cursor:pointer; }
+    label { display:flex; gap:.4rem; align-items:center; margin-bottom:.5rem; }
+    @media (max-width: 900px) { .wrap { grid-template-columns: 1fr; } svg { height: 360px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Meshatter</h1>
+    <a href="../index.html#projects">← витрина</a>
+  </header>
+  <p class="note">Локальная mesh-оболочка с вымышленными пирами. Публичный хост не подтверждён, libp2p здесь не запускается.</p>
+  <div class="wrap">
+    <svg id="mesh" viewBox="0 0 640 520"></svg>
+    <div class="thread">
+      <label><input type="checkbox" id="relay" checked /> Docker relay online</label>
+      <div class="msgs" id="msgs"><div class="msg">Выберите пира на графе.</div></div>
+      <textarea id="text" placeholder="Локальное сообщение"></textarea>
+      <button id="send" disabled>Отправить по mesh</button>
+    </div>
+  </div>
+  <script>
+    const peers = [
+      { id:"you", x:320, y:260, name:"you" },
+      { id:"reed", x:140, y:120, name:"reed" },
+      { id:"knox", x:500, y:110, name:"knox" },
+      { id:"mira", x:160, y:400, name:"mira" },
+      { id:"opal", x:500, y:390, name:"opal" }
+    ];
+    const edges = [["you","reed"],["you","knox"],["you","mira"],["knox","opal"],["mira","opal"],["reed","mira"]];
+    const svg = document.getElementById("mesh");
+    const ns = "http://www.w3.org/2000/svg";
+    edges.forEach(([a,b]) => {
+      const A = peers.find(p => p.id===a), B = peers.find(p => p.id===b);
+      const line = document.createElementNS(ns, "line");
+      line.setAttribute("x1", A.x); line.setAttribute("y1", A.y);
+      line.setAttribute("x2", B.x); line.setAttribute("y2", B.y);
+      line.setAttribute("class", "edge");
+      line.dataset.a = a; line.dataset.b = b;
+      svg.appendChild(line);
+    });
+    let selected = null;
+    peers.forEach(p => {
+      const g = document.createElementNS(ns, "g");
+      g.setAttribute("class", "node");
+      g.dataset.id = p.id;
+      g.innerHTML = `<circle cx="${p.x}" cy="${p.y}" r="28"></circle><text x="${p.x}" y="${p.y+5}" text-anchor="middle">${p.name}</text>`;
+      g.onclick = () => {
+        if (p.id === "you") return;
+        selected = p;
+        [...svg.querySelectorAll(".node")].forEach(n => n.classList.toggle("on", n.dataset.id === p.id));
+        document.getElementById("send").disabled = false;
+        document.getElementById("msgs").innerHTML = `<div class="msg">Тред с ${p.name}. Сообщения остаются в этой вкладке.</div>`;
+      };
+      svg.appendChild(g);
+    });
+    document.getElementById("send").onclick = () => {
+      if (!selected) return;
+      const text = document.getElementById("text").value.trim();
+      if (!text) return;
+      const relay = document.getElementById("relay").checked;
+      const msgs = document.getElementById("msgs");
+      const mine = document.createElement("div");
+      mine.className = "msg me";
+      mine.textContent = "you: " + text;
+      msgs.appendChild(mine);
+      const hop = [...svg.querySelectorAll("line.edge")].find(l =>
+        (l.dataset.a === "you" && l.dataset.b === selected.id) ||
+        (l.dataset.b === "you" && l.dataset.a === selected.id) ||
+        (relay && (l.dataset.a === selected.id || l.dataset.b === selected.id))
+      );
+      if (hop) { hop.classList.add("hop"); setTimeout(() => hop.classList.remove("hop"), 700); }
+      const reply = document.createElement("div");
+      reply.className = "msg";
+      reply.textContent = relay
+        ? `${selected.name}: принято через relay.`
+        : `${selected.name}: relay offline — доставлено только по прямому ребру, если оно есть.`;
+      msgs.appendChild(reply);
+      document.getElementById("text").value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+    };
+  </script>
+</body>
+</html>

@@ -177,7 +177,16 @@
     }
     .skills .tag { color: #cfe7dc; }
     .role { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.92rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.92rem; align-items: center; }
+    .links a.shell {
+      color: #1a0d04;
+      background: var(--accent);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-weight: 600;
+    }
+    .links a.shell:hover { background: #ff8d3b; color: #1a0d04; }
     footer {
       border-top: 1px solid var(--line);
       padding: 1.4rem 0 2.4rem;
@@ -245,6 +254,7 @@
         <p class="role"><strong>Роль:</strong> fullstack + деплой + UX</p>
         <p class="ai">AI: продукт про vibe coding; CI/security доведены до кликабельного prod.</p>
         <div class="links">
+          <a class="shell" href="./shells/vibebase.html">Открыть оболочку</a>
           <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
           <a href="./projects/vibebase.html">Карточка</a>
           <span style="color:var(--muted)">исходники private</span>
@@ -263,6 +273,7 @@
         <p class="role"><strong>Роль:</strong> fullstack + worker/infra + AI-extract</p>
         <p class="ai">AI: OpenAI structured extract с кэшем/retry; итерации в Cursor + hardening.</p>
         <div class="links">
+          <a class="shell" href="./shells/parser-msp.html">Открыть оболочку</a>
           <a href="./projects/parser-msp.html">Карточка</a>
           <span style="color:var(--muted)">demo / исходники — по запросу</span>
         </div>
@@ -280,6 +291,7 @@
         <p class="role"><strong>Роль:</strong> fullstack Python + UI + safety gates</p>
         <p class="ai">AI: LLM только advisory; исполнение — за гейтами и human veto.</p>
         <div class="links">
+          <a class="shell" href="./shells/trade-system.html">Открыть оболочку</a>
           <a href="./projects/trade-system.html">Карточка</a>
           <span style="color:var(--muted)">paper demo / исходники — по запросу</span>
         </div>
@@ -297,6 +309,7 @@
         <p class="role"><strong>Роль:</strong> Python automation + AI-filter + NiceGUI ops</p>
         <p class="ai">AI: DeepSeek скорит заказы и черновит отклик; DM только владельцу (fail-closed).</p>
         <div class="links">
+          <a class="shell" href="./shells/jobfinder.html">Открыть оболочку</a>
           <a href="./projects/jobfinder.html">Карточка</a>
           <span style="color:var(--muted)">нет публичного URL · исходники private</span>
         </div>
@@ -314,6 +327,7 @@
         <p class="role"><strong>Роль:</strong> systems / security + desktop/web UI + Docker</p>
         <p class="ai">AI: системный pet-проект; security-границы проверяются, коммерческий VPN-сервис не заявляется.</p>
         <div class="links">
+          <a class="shell" href="./shells/aether-vpn.html">Открыть оболочку</a>
           <a href="./projects/aether-vpn.html">Карточка</a>
           <span style="color:var(--muted)">нет публичного URL · исходники private</span>
         </div>
@@ -330,6 +344,7 @@
         <p class="role"><strong>Роль:</strong> frontend + relay + деплой-скрипты</p>
         <p class="ai">AI: нишевый сетевой pet-проект; на витрине только стек и честный статус доступа.</p>
         <div class="links">
+          <a class="shell" href="./shells/meshatter.html">Открыть оболочку</a>
           <a href="./projects/meshatter.html">Карточка</a>
           <span style="color:var(--muted)">demo не подтверждён · исходники private</span>
         </div>
