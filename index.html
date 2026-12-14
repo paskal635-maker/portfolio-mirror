@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Никита Ажгибесов — AI-first Fullstack · Portfolio Mirror</title>
-  <meta name="description" content="Публичная витрина проектов без исходников: VibeBase, Parser MSP, TradeSystem, Jobfinder." />
+  <meta name="description" content="Публичная витрина проектов без исходников: VibeBase, Parser MSP, TradeSystem, Jobfinder, Aether VPN, Meshatter." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -130,6 +130,8 @@
     .card:nth-child(2) { animation-delay: 0.26s; }
     .card:nth-child(3) { animation-delay: 0.34s; }
     .card:nth-child(4) { animation-delay: 0.42s; }
+    .card:nth-child(5) { animation-delay: 0.50s; }
+    .card:nth-child(6) { animation-delay: 0.58s; }
     .card h2 {
       margin: 0;
       font-family: Manrope, sans-serif;
@@ -162,8 +164,29 @@
       background: #000;
     }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot-ph {
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 1rem;
+      background: linear-gradient(180deg, #101c17, #0a120f);
+      color: var(--muted); font-size: 0.88rem; line-height: 1.45;
+    }
+    .skills {
+      display: flex; flex-wrap: wrap; gap: 0.4rem;
+      margin: 1.15rem 0 0;
+      max-width: 46rem;
+    }
+    .skills .tag { color: #cfe7dc; }
     .role { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.92rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.92rem; align-items: center; }
+    .links a.shell {
+      color: #1a0d04;
+      background: var(--accent);
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-weight: 600;
+    }
+    .links a.shell:hover { background: #ff8d3b; color: #1a0d04; }
     footer {
       border-top: 1px solid var(--line);
       padding: 1.4rem 0 2.4rem;
@@ -188,6 +211,7 @@
         <a href="#projects">Проекты</a>
         <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
         <a href="https://github.com/paskal635-maker" target="_blank" rel="noopener">GitHub</a>
+        <a href="#access">Контакт</a>
       </nav>
     </header>
 
@@ -195,12 +219,19 @@
       <div class="eyebrow">AI-first Fullstack · витрина без исходников</div>
       <h1>Никита Ажгибесов</h1>
       <p class="lead">
-        Четыре end-to-end MVP: каталог, AI-парсер писем, paper-trading с agent-гейтами и автопоиск заказов в Telegram.
-        Здесь — что сделано, стек на уровне названий и demo. Код продуктов остаётся private.
+        Шесть собственных MVP: каталог, AI-парсер писем, paper-trading с agent-гейтами, автопоиск заказов в Telegram, VPN/zero-trust и локальный P2P-мессенджер.
+        Здесь — что сделано, стек на уровне названий и demo. Код продуктов остаётся private. Коммерческого опыта нет — только свои проекты.
       </p>
       <div class="cta">
         <a class="btn btn-primary" href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Открыть VibeBase demo</a>
         <a class="btn btn-ghost" href="#access">Как посмотреть исходники</a>
+        <a class="btn btn-ghost" href="tel:+79920078448">Позвонить</a>
+      </div>
+      <div class="skills" aria-label="Стек на уровне названий">
+        <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">Next.js</span>
+        <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
+        <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Rust</span>
+        <span class="tag">LangGraph</span><span class="tag">Cursor</span>
       </div>
       <p class="notice">
         Исходники private; по запросу — Zoom walkthrough, временный invite collaborator или test task.
@@ -223,8 +254,9 @@
         <p class="role"><strong>Роль:</strong> fullstack + деплой + UX</p>
         <p class="ai">AI: продукт про vibe coding; CI/security доведены до кликабельного prod.</p>
         <div class="links">
+          <a class="shell" href="./shells/vibebase.html">Открыть оболочку</a>
           <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
-          <a href="./projects/vibebase.md">Карточка</a>
+          <a href="./projects/vibebase.html">Карточка</a>
           <span style="color:var(--muted)">исходники private</span>
         </div>
       </article>
@@ -232,6 +264,7 @@
       <article class="card">
         <h2>Parser MSP</h2>
         <p class="meta">Письма → AI-структура полей → заказ в МойСклад + SaaS-кабинет.</p>
+        <div class="shot shot-ph">Публичного скрина нет · demo по запросу</div>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span>
           <span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">React</span>
@@ -240,7 +273,8 @@
         <p class="role"><strong>Роль:</strong> fullstack + worker/infra + AI-extract</p>
         <p class="ai">AI: OpenAI structured extract с кэшем/retry; итерации в Cursor + hardening.</p>
         <div class="links">
-          <a href="./projects/parser-msp.md">Карточка</a>
+          <a class="shell" href="./shells/parser-msp.html">Открыть оболочку</a>
+          <a href="./projects/parser-msp.html">Карточка</a>
           <span style="color:var(--muted)">demo / исходники — по запросу</span>
         </div>
       </article>
@@ -248,6 +282,7 @@
       <article class="card">
         <h2>TradeSystem</h2>
         <p class="meta">Paper trading, multi-agent research и operator UI; LIVE off by default.</p>
+        <div class="shot shot-ph">Нет публичного trading endpoint · paper по запросу</div>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
           <span class="tag">React</span><span class="tag">Vite</span><span class="tag">pytest</span>
@@ -256,7 +291,8 @@
         <p class="role"><strong>Роль:</strong> fullstack Python + UI + safety gates</p>
         <p class="ai">AI: LLM только advisory; исполнение — за гейтами и human veto.</p>
         <div class="links">
-          <a href="./projects/trade-system.md">Карточка</a>
+          <a class="shell" href="./shells/trade-system.html">Открыть оболочку</a>
+          <a href="./projects/trade-system.html">Карточка</a>
           <span style="color:var(--muted)">paper demo / исходники — по запросу</span>
         </div>
       </article>
@@ -264,6 +300,7 @@
       <article class="card">
         <h2>Jobfinder</h2>
         <p class="meta">Telegram-заказы → LLM-фильтр → личное DM с карточкой и черновиком отклика.</p>
+        <div class="shot shot-ph">Нет публичного URL · локальная панель</div>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
           <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span>
@@ -272,14 +309,50 @@
         <p class="role"><strong>Роль:</strong> Python automation + AI-filter + NiceGUI ops</p>
         <p class="ai">AI: DeepSeek скорит заказы и черновит отклик; DM только владельцу (fail-closed).</p>
         <div class="links">
-          <a href="./projects/jobfinder.md">Карточка</a>
+          <a class="shell" href="./shells/jobfinder.html">Открыть оболочку</a>
+          <a href="./projects/jobfinder.html">Карточка</a>
           <span style="color:var(--muted)">нет публичного URL · исходники private</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Aether VPN</h2>
+        <p class="meta">Собственный VPN / zero-trust: daemon, desktop GUI и web UI.</p>
+        <div class="shot shot-ph">Нет публичного URL · walkthrough по запросу</div>
+        <div class="tags">
+          <span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span>
+          <span class="tag">Docker</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+          <span class="tag">WireGuard</span>
+        </div>
+        <p class="role"><strong>Роль:</strong> systems / security + desktop/web UI + Docker</p>
+        <p class="ai">AI: системный pet-проект; security-границы проверяются, коммерческий VPN-сервис не заявляется.</p>
+        <div class="links">
+          <a class="shell" href="./shells/aether-vpn.html">Открыть оболочку</a>
+          <a href="./projects/aether-vpn.html">Карточка</a>
+          <span style="color:var(--muted)">нет публичного URL · исходники private</span>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Meshatter</h2>
+        <p class="meta">Локальный P2P-мессенджер: клиентский UI и Docker relay.</p>
+        <div class="shot shot-ph">Публичный demo не подтверждён · walkthrough по запросу</div>
+        <div class="tags">
+          <span class="tag">libp2p</span><span class="tag">Vite</span><span class="tag">React</span>
+          <span class="tag">Docker</span>
+        </div>
+        <p class="role"><strong>Роль:</strong> frontend + relay + деплой-скрипты</p>
+        <p class="ai">AI: нишевый сетевой pet-проект; на витрине только стек и честный статус доступа.</p>
+        <div class="links">
+          <a class="shell" href="./shells/meshatter.html">Открыть оболочку</a>
+          <a href="./projects/meshatter.html">Карточка</a>
+          <span style="color:var(--muted)">demo не подтверждён · исходники private</span>
         </div>
       </article>
     </section>
 
     <footer id="access">
-      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · +79920078448 · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
       <div><strong>Глубже:</strong> 1) эта витрина → 2) live demo VibeBase → 3) Zoom walkthrough → 4) invite collaborator (read) → 5) test task компании.</div>
       <div><strong>Скрыто намеренно:</strong> код, схемы БД, промпты, секреты, детальная архитектура trading-системы.</div>
     </footer>

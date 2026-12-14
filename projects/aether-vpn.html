@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aether VPN — карточка · Portfolio Mirror</title>
+  <meta name="description" content="Aether VPN: собственный VPN / zero-trust проект. Нет публичного demo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/card.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
+      <nav>
+        <a href="../index.html#projects">Все проекты</a>
+        <a href="../index.html#access">Контакт</a>
+      </nav>
+    </header>
+    <article class="card">
+      <h1>Aether VPN</h1>
+      <p class="meta">Собственный VPN / zero-trust проект: daemon, desktop GUI и web UI.</p>
+      <div class="shot shot-ph">Нет публичного URL · desktop / web UI по walkthrough</div>
+      <h2>Demo</h2>
+      <p>Live URL в витрине нет.<br />
+      Исходники: private — walkthrough / invite по запросу.</p>
+      <h2>Стек (названия)</h2>
+      <div class="tags">
+        <span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span>
+        <span class="tag">Docker</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
+        <span class="tag">WireGuard</span>
+      </div>
+      <h2>UI (описание без исходников)</h2>
+      <ul>
+        <li>Desktop-окно: статус daemon и локальный health</li>
+        <li>Web UI: вход, статус соединения, выгрузка клиентского конфига</li>
+        <li>Observability: Prometheus / Grafana как ops-поверхность</li>
+      </ul>
+      <p class="role"><strong>Роль:</strong> systems / security + desktop/web UI + Docker</p>
+      <p class="ai">AI: системный pet-проект рядом с AI-first fullstack; security-границы проверяются, коммерческий VPN-сервис не заявляется.</p>
+      <h2>Честность</h2>
+      <ul>
+        <li>Публичного demo URL нет.</li>
+        <li>Репо остаётся private.</li>
+        <li>SLA и failover из внутреннего README не заявляем как прод-факты.</li>
+        <li>Коммерческих пользователей нет.</li>
+      </ul>
+      <div class="links">
+        <a class="shell" href="../shells/aether-vpn.html">Открыть оболочку</a>
+        <a href="./aether-vpn.md">Markdown</a>
+        <a href="../index.html#projects">Назад к витрине</a>
+        <span style="color:var(--muted)">нет публичного URL · исходники private</span>
+      </div>
+    </article>
+    <footer>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aether VPN — HUD оболочки</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#02060a; --cyan:#3cf0ff; --blue:#3d7dff; --ink:#e8fbff; --mute:#7ea0ad; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; color: var(--ink); font-family: Rajdhani, sans-serif; background:
+      radial-gradient(circle at 50% 40%, rgba(61,125,255,.18), transparent 42%), var(--bg); }
+    header { display:flex; justify-content:space-between; padding:1rem 1.2rem; font-family: Orbitron, sans-serif; letter-spacing:.08em; }
+    a { color: var(--cyan); }
+    .hud { display:grid; grid-template-columns: 1fr 280px; gap:1rem; padding: 0 1.2rem 1.4rem; }
+    .stage { border:1px solid rgba(60,240,255,.25); min-height: 520px; position:relative; display:grid; place-items:center; overflow:hidden; }
+    .orb { width: 220px; height:220px; border-radius:50%; border:2px solid var(--cyan); display:grid; place-items:center; box-shadow: 0 0 40px rgba(60,240,255,.25); transition: .4s ease; }
+    .orb.on { box-shadow: 0 0 70px rgba(60,240,255,.55); background: radial-gradient(circle, rgba(60,240,255,.18), transparent 70%); }
+    .orb b { font-family: Orbitron, sans-serif; font-size:1.1rem; }
+    .ring { position:absolute; inset: 40px; border:1px dashed rgba(60,240,255,.2); border-radius:50%; animation: spin 18s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .side { display:flex; flex-direction:column; gap:.7rem; }
+    .panel { border:1px solid rgba(60,240,255,.2); padding:.8rem; }
+    button { font-family: Orbitron, sans-serif; background: transparent; color: var(--cyan); border:1px solid var(--cyan); padding:.6rem; cursor:pointer; }
+    button:disabled { opacity:.4; }
+    .meter { height:8px; background:#123; margin-top:.35rem; }
+    .meter i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width .4s; }
+    .log { font-size:1rem; color: var(--mute); min-height: 6rem; }
+    .warn { color:#ffd27a; padding: 0 1.2rem .8rem; }
+    @media (max-width: 860px) { .hud { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>AETHER · LOCAL HUD</div>
+    <a href="../index.html#projects">витрина</a>
+  </header>
+  <p class="warn">Демо-оболочка статуса. Это не VPN-клиент и не живой туннель. SLA и failover не заявляются.</p>
+  <div class="hud">
+    <div class="stage">
+      <div class="ring"></div>
+      <div class="orb" id="orb"><b id="state">IDLE</b></div>
+    </div>
+    <div class="side">
+      <div class="panel">
+        <div>Транспорт</div>
+        <select id="transport" style="width:100%; margin-top:.4rem; background:#041018; color:#e8fbff; border:1px solid #245; padding:.4rem;">
+          <option>WireGuard</option>
+          <option>QUIC fallback</option>
+          <option>TCP 443 fallback</option>
+        </select>
+      </div>
+      <div class="panel">Health <div class="meter"><i id="health"></i></div></div>
+      <div class="panel">Handshake <div class="meter"><i id="hs"></i></div></div>
+      <button id="connect">CONNECT</button>
+      <button id="drop" disabled>DISCONNECT</button>
+      <div class="panel log" id="log">Готов к локальному сценарию.</div>
+    </div>
+  </div>
+  <script>
+    const log = (t) => { document.getElementById("log").textContent = t; };
+    document.getElementById("connect").onclick = () => {
+      const tr = document.getElementById("transport").value;
+      document.getElementById("state").textContent = "LINK";
+      document.getElementById("orb").classList.add("on");
+      document.getElementById("hs").style.width = "70%";
+      document.getElementById("health").style.width = "40%";
+      log("Handshake demo через " + tr + "…");
+      setTimeout(() => {
+        document.getElementById("state").textContent = "UP";
+        document.getElementById("hs").style.width = "100%";
+        document.getElementById("health").style.width = "92%";
+        document.getElementById("connect").disabled = true;
+        document.getElementById("drop").disabled = false;
+        log("Локальный статус UP. Реальный туннель не поднимается.");
+      }, 700);
+    };
+    document.getElementById("drop").onclick = () => {
+      document.getElementById("state").textContent = "IDLE";
+      document.getElementById("orb").classList.remove("on");
+      document.getElementById("hs").style.width = "0";
+      document.getElementById("health").style.width = "0";
+      document.getElementById("connect").disabled = false;
+      document.getElementById("drop").disabled = true;
+      log("Сессия HUD сброшена.");
+    };
+    document.getElementById("transport").onchange = (e) => {
+      if (document.getElementById("state").textContent === "UP") log("Fallback demo: " + e.target.value);
+    };
+  </script>
+</body>
+</html>

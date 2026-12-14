@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VibeBase — каталог-оболочка</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#07060d; --ink:#f4f1ff; --muted:#a79cc4; --lime:#c6ff4a; --violet:#7c5cff; --card:#12101c; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: Outfit, sans-serif; color: var(--ink); background:
+      radial-gradient(700px 400px at 80% -10%, rgba(124,92,255,.35), transparent 60%),
+      radial-gradient(500px 300px at 0% 20%, rgba(198,255,74,.12), transparent 55%), var(--bg); min-height:100vh; }
+    a { color: var(--lime); }
+    .bar { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:1rem 1.4rem; border-bottom:1px solid rgba(255,255,255,.08); }
+    .logo { font-family: Syne, sans-serif; font-weight:800; letter-spacing:-.04em; font-size:1.4rem; }
+    .logo span { color: var(--lime); }
+    .back { color: var(--muted); text-decoration:none; font-size:.92rem; }
+    .hero { padding: 2rem 1.4rem 1rem; }
+    h1 { font-family: Syne, sans-serif; font-size: clamp(2rem, 5vw, 3.4rem); margin:0 0 .4rem; letter-spacing:-.05em; }
+    .sub { color: var(--muted); max-width: 40rem; }
+    .tools { display:flex; flex-wrap:wrap; gap:.6rem; padding: 0 1.4rem 1rem; }
+    input, select { background:#161324; color:var(--ink); border:1px solid rgba(255,255,255,.12); border-radius:999px; padding:.7rem 1rem; font: inherit; }
+    input { min-width: min(100%, 280px); flex:1; }
+    .chips { display:flex; flex-wrap:wrap; gap:.4rem; padding: 0 1.4rem 1rem; }
+    .chip { border:1px solid rgba(255,255,255,.14); background:transparent; color:var(--ink); border-radius:999px; padding:.35rem .75rem; cursor:pointer; }
+    .chip.on { background: var(--lime); color:#111; border-color: var(--lime); }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:1rem; padding: 0 1.4rem 2rem; }
+    .card { background: var(--card); border:1px solid rgba(255,255,255,.08); border-radius: 22px; padding:1rem; cursor:pointer; transition: transform .18s ease, border-color .18s; min-height: 168px; display:flex; flex-direction:column; gap:.4rem; }
+    .card:hover { transform: translateY(-4px) rotate(-.4deg); border-color: var(--violet); }
+    .card h2 { font-family: Syne, sans-serif; margin:0; font-size:1.15rem; }
+    .meta { color: var(--muted); font-size:.88rem; }
+    .price { margin-top:auto; color: var(--lime); font-weight:600; }
+    .drawer { position:fixed; inset:auto 0 0 0; background:#100e1a; border-top:1px solid rgba(198,255,74,.35); padding:1.1rem 1.4rem 1.4rem; transform: translateY(110%); transition: transform .25s ease; }
+    .drawer.open { transform:none; }
+    .note { margin: 0 1.4rem 1.2rem; color:#d7ff9a; font-size:.9rem; }
+    .empty { padding: 2rem 1.4rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="logo">Vibe<span>Base</span> · каталог</div>
+    <div>
+      <a class="back" href="../index.html#projects">← витрина</a>
+      ·
+      <a class="back" href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">живой demo</a>
+    </div>
+  </header>
+  <section class="hero">
+    <h1>Каталог Вайб-Код Проектов</h1>
+    <p class="sub">Рабочая оболочка каталога: поиск, фильтр и карточка. Это демо-данные витрины, не коммерческий маркетплейс.</p>
+  </section>
+  <p class="note">Исходники private. Оплата и кабинет на этой оболочке отключены специально.</p>
+  <div class="tools">
+    <input id="q" placeholder="Поиск по названию или тегу" />
+    <select id="sort">
+      <option value="name">Сортировка: имя</option>
+      <option value="price">Сортировка: цена</option>
+    </select>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Ничего не нашлось — сбросьте фильтр.</p>
+  <aside class="drawer" id="drawer">
+    <strong id="dTitle"></strong>
+    <p id="dBody" class="sub"></p>
+    <button class="chip" id="close">Закрыть карточку</button>
+  </aside>
+  <script>
+    const items = [
+      { name: "Neon Notes", cat: "ai", tags: ["ai","notes"], price: 0, blurb: "Заметки с локальным поиском. Демо-карточка каталога." },
+      { name: "Orbit Shop", cat: "saas", tags: ["saas","shop"], price: 19, blurb: "Витрина товаров без оплаты в этой оболочке." },
+      { name: "Pulse Board", cat: "nextjs", tags: ["nextjs","board"], price: 0, blurb: "Канбан для pet-команды." },
+      { name: "Lumen Kit", cat: "ui", tags: ["ui","kit"], price: 9, blurb: "Набор экранов для быстрого прототипа." },
+      { name: "Harbor API", cat: "saas", tags: ["api","saas"], price: 29, blurb: "Учебный API-кабинет. Без реальных ключей." },
+      { name: "Moss Journal", cat: "ai", tags: ["ai","journal"], price: 0, blurb: "Дневник с тегами и фильтром." }
+    ];
+    const cats = ["все","ai","saas","nextjs","ui"];
+    let cat = "все";
+    const chips = document.getElementById("chips");
+    cats.forEach(c => {
+      const b = document.createElement("button");
+      b.className = "chip" + (c === cat ? " on" : "");
+      b.textContent = c;
+      b.onclick = () => { cat = c; [...chips.children].forEach(x => x.classList.toggle("on", x.textContent === cat)); render(); };
+      chips.appendChild(b);
+    });
+    function render() {
+      const q = document.getElementById("q").value.trim().toLowerCase();
+      const sort = document.getElementById("sort").value;
+      let list = items.filter(it => (cat === "все" || it.cat === cat) && (!q || (it.name + it.tags.join(" ")).toLowerCase().includes(q)));
+      list = list.slice().sort((a,b) => sort === "price" ? a.price - b.price : a.name.localeCompare(b.name, "ru"));
+      const grid = document.getElementById("grid");
+      grid.innerHTML = "";
+      list.forEach(it => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.innerHTML = `<h2>${it.name}</h2><div class="meta">${it.tags.map(t => "#" + t).join(" ")}</div><div class="price">${it.price ? it.price + " у.е. демо" : "открытый просмотр"}</div>`;
+        el.onclick = () => {
+          document.getElementById("dTitle").textContent = it.name;
+          document.getElementById("dBody").textContent = it.blurb + " Категория: " + it.cat + ".";
+          document.getElementById("drawer").classList.add("open");
+        };
+        grid.appendChild(el);
+      });
+      document.getElementById("empty").hidden = list.length > 0;
+    }
+    document.getElementById("q").oninput = render;
+    document.getElementById("sort").onchange = render;
+    document.getElementById("close").onclick = () => document.getElementById("drawer").classList.remove("open");
+    render();
+  </script>
+</body>
+</html>

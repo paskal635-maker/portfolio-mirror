@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parser MSP — карточка · Portfolio Mirror</title>
+  <meta name="description" content="Parser MSP: письма, AI-структура полей, заказ в МойСклад. Исходники private." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/card.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
+      <nav>
+        <a href="../index.html#projects">Все проекты</a>
+        <a href="../index.html#access">Контакт</a>
+      </nav>
+    </header>
+    <article class="card">
+      <h1>Parser MSP</h1>
+      <p class="meta">Бизнес-MVP: входящие письма → структурированные поля → заказ в МойСклад + SaaS-кабинет.</p>
+      <div class="shot shot-ph">Публичного скрина нет · demo и walkthrough по запросу</div>
+      <h2>Demo</h2>
+      <p>Live URL в витрине нет — доступ по запросу.<br />
+      Исходники: private — walkthrough / invite / test task.</p>
+      <h2>Стек (названия)</h2>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span>
+        <span class="tag">Alembic</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+        <span class="tag">React</span><span class="tag">Vite</span><span class="tag">Docker</span>
+      </div>
+      <h2>UI (описание без скринов исходников)</h2>
+      <ul>
+        <li>React-кабинет оператора/SaaS: статусы писем и заказов, настройки интеграций</li>
+        <li>Backend API на FastAPI; фоновая обработка в Compose-стеке</li>
+        <li>Health / метрики как часть hardening после AI-ускорения</li>
+      </ul>
+      <p class="role"><strong>Роль:</strong> fullstack + worker/infra + AI-extract</p>
+      <p class="ai">AI: OpenAI structured extract с кэшем/retry; итерации в Cursor + hardening.</p>
+      <h2>Честность</h2>
+      <ul>
+        <li>Коммерческих пользователей и метрик точности AI не заявляем.</li>
+        <li>Известные gaps обсуждаю открыто на walkthrough.</li>
+      </ul>
+      <div class="links">
+        <a class="shell" href="../shells/parser-msp.html">Открыть оболочку</a>
+        <a href="./parser-msp.md">Markdown</a>
+        <a href="../index.html#projects">Назад к витрине</a>
+        <span style="color:var(--muted)">demo / исходники — по запросу</span>
+      </div>
+    </article>
+    <footer>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+    </footer>
+  </div>
+</body>
+</html>

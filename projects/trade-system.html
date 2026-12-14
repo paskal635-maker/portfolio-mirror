@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TradeSystem — карточка · Portfolio Mirror</title>
+  <meta name="description" content="TradeSystem: paper trading, advisory agents, operator UI. LIVE off by default." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/card.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
+      <nav>
+        <a href="../index.html#projects">Все проекты</a>
+        <a href="../index.html#access">Контакт</a>
+      </nav>
+    </header>
+    <article class="card">
+      <h1>TradeSystem</h1>
+      <p class="meta">Paper trading + multi-agent research + operator UI; LIVE по умолчанию выключен.</p>
+      <div class="shot shot-ph">Публичного trading endpoint нет · paper / local glass по запросу</div>
+      <h2>Demo</h2>
+      <p>Режим: paper / local operator glass, не публичный trading endpoint.<br />
+      Исходники: private — walkthrough / invite по запросу.</p>
+      <h2>Стек (названия)</h2>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
+        <span class="tag">React</span><span class="tag">Vite</span><span class="tag">pytest</span>
+        <span class="tag">GitHub Actions</span>
+      </div>
+      <h2>UI (описание)</h2>
+      <ul>
+        <li>Operator UI: статусы, pause/resume/kill, approval-потоки</li>
+        <li>Control API отдельно от execution path</li>
+        <li>Fail-visible баннеры и подтверждения опасных действий</li>
+      </ul>
+      <p class="role"><strong>Роль:</strong> fullstack Python + UI + safety gates</p>
+      <p class="ai">AI: LLM только advisory; исполнение — за гейтами и human veto.</p>
+      <h2>Честность</h2>
+      <ul>
+        <li>LIVE disabled by default; paper / SimBroker.</li>
+        <li>Отрицательные результаты валидации не подкручиваются под зелёный CI.</li>
+        <li>Детали стратегий и промптов агентов в витрине не публикуются.</li>
+      </ul>
+      <div class="links">
+        <a class="shell" href="../shells/trade-system.html">Открыть оболочку</a>
+        <a href="./trade-system.md">Markdown</a>
+        <a href="../index.html#projects">Назад к витрине</a>
+        <span style="color:var(--muted)">paper demo / исходники — по запросу</span>
+      </div>
+    </article>
+    <footer>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+    </footer>
+  </div>
+</body>
+</html>

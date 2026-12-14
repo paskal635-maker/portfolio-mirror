@@ -8,7 +8,7 @@
 |--|--|
 | **ФИО** | Ажгибесов Никита Игоревич |
 | **GitHub** | [paskal635-maker](https://github.com/paskal635-maker) |
-| **Телефон** | +79920078448 |
+| **Телефон** | [+79920078448](tel:+79920078448) |
 | **Live demo** | [VibeBase → vibehub-topaz.vercel.app](https://vibehub-topaz.vercel.app) |
 
 > **Исходники private.** По запросу рекрутера/компании: Zoom walkthrough, временный invite collaborator, или test task. Этот репозиторий намеренно **без** бизнес-логики, схем БД, промптов и секретов.
@@ -23,6 +23,8 @@
 | [**Parser MSP**](./projects/parser-msp.md) | Письма → структура → МойСклад (SaaS) | — (по запросу) | Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, React, Vite, Docker |
 | [**TradeSystem**](./projects/trade-system.md) | Paper trading + AI agents + operator UI | Paper / local | Python, FastAPI, LangGraph, React, Vite, pytest, GitHub Actions |
 | [**Jobfinder**](./projects/jobfinder.md) | Telegram-заказы → LLM-фильтр → личное DM | — (нет публичного URL) | Python, Telegram Bot API, DeepSeek, NiceGUI, SQLite, GitHub Actions, Playwright |
+| [**Aether VPN**](./projects/aether-vpn.md) | VPN / zero-trust: daemon, desktop GUI, web UI | — (нет публичного URL) | Rust, Tauri, React, Docker, Prometheus, Grafana, WireGuard |
+| [**Meshatter**](./projects/meshatter.md) | Локальный P2P-мессенджер | — (публичный URL не подтверждён) | libp2p, Vite, React, Docker |
 
 ---
 
@@ -52,13 +54,25 @@
 **AI-практика:** DeepSeek скорит заказы и черновит отклик; отправка только владельцу (fail-closed).  
 **Нет публичного URL** · **исходники private** · walkthrough / invite по запросу
 
+### 5. Aether VPN
+Собственный VPN / zero-trust: daemon, desktop GUI, web UI, Docker/мониторинг.  
+**Роль:** systems / security + UI + Docker.  
+**AI-практика:** системный pet-проект; security-границы проверяются, коммерческий сервис не заявляется.  
+**Нет публичного URL** · **исходники private** · SLA из внутреннего README не заявляем как прод-факты
+
+### 6. Meshatter
+Локальный P2P-мессенджер: React/Vite клиент и Docker relay.  
+**Роль:** frontend + relay + деплой-скрипты.  
+**AI-практика:** нишевый сетевой проект, не LLM-пайплайн.  
+**Публичный URL не подтверждён** · **исходники private** · карточка по инвентарю портфолио
+
 ---
 
 ## Как получить доступ глубже
 
 1. **Этот репозиторий / витрина** — публично, без кода продуктов.  
 2. **Live demo VibeBase** — без логина: https://vibehub-topaz.vercel.app  
-3. **Zoom / screen share** — 15–20 мин walkthrough по любому из четырёх.  
+3. **Zoom / screen share** — 15–20 мин walkthrough по любому из шести.  
 4. **Invite collaborator** (read) на конкретный private репо — временно, под NDA/по запросу.  
 5. **Test task** компании — предпочтительный формат «гипотеза → кликабельный результат».
 
@@ -74,5 +88,11 @@
 Стек указан **на уровне названий технологий** — достаточно для скрининга, недостаточно для копирования продукта.
 
 ---
+
+HTML-карточки для клика с лендинга: [`projects/vibebase.html`](./projects/vibebase.html), [`projects/parser-msp.html`](./projects/parser-msp.html), [`projects/trade-system.html`](./projects/trade-system.html), [`projects/jobfinder.html`](./projects/jobfinder.html), [`projects/aether-vpn.html`](./projects/aether-vpn.html), [`projects/meshatter.html`](./projects/meshatter.html). Markdown-карточки сохранены.
+
+Рабочие оболочки (локальный кликабельный демо-UI, не прод и не исходники): [`shells/vibebase.html`](./shells/vibebase.html), [`shells/parser-msp.html`](./shells/parser-msp.html), [`shells/trade-system.html`](./shells/trade-system.html), [`shells/jobfinder.html`](./shells/jobfinder.html), [`shells/aether-vpn.html`](./shells/aether-vpn.html), [`shells/meshatter.html`](./shells/meshatter.html). С лендинга — кнопка «Открыть оболочку».
+
+Пустые репозитории `tax-optimizer-frontend` / `tax-optimizer-backend` на витрину не выносим: кода нет.
 
 Витрина для отклика: Fullstack (AI-first) и похожие роли.

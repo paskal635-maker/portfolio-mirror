@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TradeSystem — operator glass</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#050505; --amber:#ffb020; --red:#ff3b3b; --green:#3dff9a; --mute:#8d8d8d; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--bg); color:#eee; font-family: "IBM Plex Mono", monospace; }
+    header { display:flex; justify-content:space-between; gap:1rem; align-items:center; padding:.8rem 1rem; border-bottom:1px solid #222; }
+    .live { color: var(--red); border:1px solid var(--red); padding:.25rem .5rem; letter-spacing:.08em; }
+    a { color: var(--amber); }
+    .warn { background:#1a1204; color: var(--amber); padding:.55rem 1rem; border-bottom:1px solid #3a2a08; }
+    .grid { display:grid; grid-template-columns: 1.1fr 1fr .9fr; gap:1px; background:#1a1a1a; min-height: calc(100vh - 110px); }
+    section { background:#090909; padding:1rem; }
+    h2 { font-family: "Share Tech Mono", monospace; font-size:1rem; color: var(--amber); margin:0 0 .7rem; }
+    table { width:100%; border-collapse: collapse; font-size:.85rem; }
+    td, th { border-bottom:1px solid #222; padding:.4rem 0; text-align:left; }
+    .up { color: var(--green); } .dn { color: var(--red); }
+    button { font: inherit; background:#141414; color:#eee; border:1px solid #333; padding:.45rem .7rem; cursor:pointer; margin:.2rem .2rem 0 0; }
+    button.danger { border-color: var(--red); color: var(--red); }
+    button:disabled { opacity:.4; cursor:not-allowed; }
+    .advice { border-left:2px solid var(--amber); padding-left:.6rem; color:#ddd; min-height:4rem; }
+    .modal { position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; align-items:center; justify-content:center; }
+    .modal.on { display:flex; }
+    .box { background:#111; border:1px solid var(--red); padding:1rem; width:min(420px, 92vw); }
+    input { width:100%; margin:.6rem 0; background:#000; color:#fff; border:1px solid #444; padding:.5rem; font: inherit; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>TRADESYSTEM · OPERATOR GLASS</div>
+    <div class="live" id="mode">LIVE OFF</div>
+    <a href="../index.html#projects">витрина</a>
+  </header>
+  <div class="warn">Paper / SimBroker. LLM только advisory. LIVE выключен и не включается с этой оболочки.</div>
+  <div class="grid">
+    <section>
+      <h2>PAPER BOOK</h2>
+      <table>
+        <thead><tr><th>SYM</th><th>QTY</th><th>P/L</th></tr></thead>
+        <tbody id="book"></tbody>
+      </table>
+      <p id="status">STATUS: RUNNING</p>
+      <button id="pause">PAUSE</button>
+      <button id="resume" disabled>RESUME</button>
+      <button class="danger" id="kill">KILL</button>
+      <button disabled title="LIVE disabled">LIVE (locked)</button>
+    </section>
+    <section>
+      <h2>TAPE</h2>
+      <div id="tape"></div>
+    </section>
+    <section>
+      <h2>ADVISORY</h2>
+      <p class="advice" id="advice">Агент ждёт запрос. Исполнения нет.</p>
+      <button id="ask">Запросить совет</button>
+      <button id="approve" disabled>Human veto / approve paper</button>
+    </section>
+  </div>
+  <div class="modal" id="modal">
+    <div class="box">
+      <div>Подтвердите KILL: введите KILL</div>
+      <input id="confirm" />
+      <button class="danger" id="doKill">Остановить paper</button>
+      <button id="cancel">Отмена</button>
+    </div>
+  </div>
+  <script>
+    const book = [
+      { s:"DEMO.A", q: 4, pl: 12.4 },
+      { s:"DEMO.B", q: -2, pl: -3.1 },
+      { s:"DEMO.C", q: 1, pl: 0.6 }
+    ];
+    const tbody = document.getElementById("book");
+    book.forEach(r => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${r.s}</td><td>${r.q}</td><td class="${r.pl>=0?"up":"dn"}">${r.pl.toFixed(1)}</td>`;
+      tbody.appendChild(tr);
+    });
+    let running = true, killed = false;
+    const tape = document.getElementById("tape");
+    function tick() {
+      if (!running || killed) return;
+      const line = document.createElement("div");
+      const px = (100 + Math.random()*8).toFixed(2);
+      line.textContent = new Date().toLocaleTimeString() + "  DEMO.A  " + px + "  paper";
+      tape.prepend(line);
+      while (tape.children.length > 12) tape.lastChild.remove();
+    }
+    setInterval(tick, 900);
+    document.getElementById("pause").onclick = () => {
+      running = false;
+      document.getElementById("status").textContent = "STATUS: PAUSED";
+      document.getElementById("pause").disabled = true;
+      document.getElementById("resume").disabled = false;
+    };
+    document.getElementById("resume").onclick = () => {
+      if (killed) return;
+      running = true;
+      document.getElementById("status").textContent = "STATUS: RUNNING";
+      document.getElementById("pause").disabled = false;
+      document.getElementById("resume").disabled = true;
+    };
+    document.getElementById("kill").onclick = () => document.getElementById("modal").classList.add("on");
+    document.getElementById("cancel").onclick = () => document.getElementById("modal").classList.remove("on");
+    document.getElementById("doKill").onclick = () => {
+      if (document.getElementById("confirm").value !== "KILL") return;
+      killed = true; running = false;
+      document.getElementById("status").textContent = "STATUS: KILLED";
+      document.getElementById("mode").textContent = "HALTED";
+      document.getElementById("modal").classList.remove("on");
+      ["pause","resume","ask","approve","kill"].forEach(id => document.getElementById(id).disabled = true);
+    };
+    document.getElementById("ask").onclick = () => {
+      document.getElementById("advice").textContent = "Совет: не увеличивать DEMO.B. Это advisory, не ордер.";
+      document.getElementById("approve").disabled = false;
+    };
+    document.getElementById("approve").onclick = () => {
+      document.getElementById("advice").textContent = "Human veto: paper-действие отклонено оператором. LIVE не затронут.";
+      document.getElementById("approve").disabled = true;
+    };
+  </script>
+</body>
+</html>

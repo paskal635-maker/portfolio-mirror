@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jobfinder — ops + owner DM</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#16120c; --panel:#221c14; --honey:#f0b429; --ink:#f7efe2; --mute:#b7a48a; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--bg); color: var(--ink); font-family: Nunito, sans-serif; }
+    header { display:flex; justify-content:space-between; padding: .9rem 1.1rem; }
+    h1 { margin:0; font-size:1.4rem; }
+    a { color: var(--honey); }
+    .note { margin: 0 1.1rem .8rem; color: var(--honey); font-size:.92rem; }
+    .layout { display:grid; grid-template-columns: 320px 1fr; gap:1rem; padding: 0 1.1rem 1.4rem; }
+    .phone { background:#0d0b08; border: 10px solid #2a241c; border-radius: 36px; min-height: 560px; padding: 1rem .8rem; }
+    .bubble { background:#2b2418; border-radius: 16px 16px 16px 4px; padding:.7rem .8rem; margin:.45rem 0; }
+    .ops { background: var(--panel); border-radius: 18px; padding: 1rem; }
+    button { font: inherit; background: var(--honey); color:#1a1408; border:0; border-radius: 10px; padding:.55rem .8rem; cursor:pointer; font-weight:800; }
+    button.ghost { background: transparent; color: var(--ink); border:1px solid #4a3f30; }
+    button:disabled { opacity:.45; }
+    .job { border-top:1px solid #3a3126; padding:.55rem 0; cursor:pointer; }
+    .job.on { color: var(--honey); }
+    label { display:flex; gap:.4rem; align-items:center; margin:.4rem 0; }
+    textarea { width:100%; min-height: 90px; background:#14110c; color: var(--ink); border:1px solid #3a3126; border-radius: 10px; padding:.6rem; font-family: "JetBrains Mono", monospace; }
+    .mono { font-family: "JetBrains Mono", monospace; font-size:.82rem; color: var(--mute); }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jobfinder · owner desk</h1>
+    <a href="../index.html#projects">← витрина</a>
+  </header>
+  <p class="note">Бот пишет только владельцу. Отправка заказчику с этой оболочки невозможна. DRY_RUN включён.</p>
+  <div class="layout">
+    <div class="phone">
+      <div class="mono">DM · только владелец</div>
+      <div id="dm"><div class="bubble">Пока пусто. Запустите collector.</div></div>
+    </div>
+    <div class="ops">
+      <label><input type="checkbox" id="dry" checked disabled /> DRY_RUN fail-closed</label>
+      <button id="run">Прогнать collector</button>
+      <button class="ghost" id="clear">Очистить ленту</button>
+      <div id="jobs"></div>
+      <p class="mono" id="picked">Карточка не выбрана</p>
+      <textarea id="draft" readonly placeholder="Черновик отклика появится здесь"></textarea>
+      <button class="ghost" id="copy" disabled>Скопировать черновик</button>
+      <button disabled title="Отправка третьим лицам отключена">Отправить заказчику (locked)</button>
+    </div>
+  </div>
+  <script>
+    const raw = [
+      { t:"Сверстать лендинг на Next.js", score: 86, ok:true },
+      { t:"Починить CSS кнопки", score: 41, ok:false },
+      { t:"Telegram-бот для заявок", score: 78, ok:true },
+      { t:"Нарисовать логотип за час", score: 22, ok:false }
+    ];
+    const jobsEl = document.getElementById("jobs");
+    const dm = document.getElementById("dm");
+    document.getElementById("run").onclick = () => {
+      jobsEl.innerHTML = "";
+      dm.innerHTML = "";
+      raw.forEach(j => {
+        const row = document.createElement("div");
+        row.className = "job";
+        row.textContent = `${j.ok ? "PASS" : "skip"} · ${j.score} · ${j.t}`;
+        row.onclick = () => {
+          [...jobsEl.children].forEach(x => x.classList.remove("on"));
+          row.classList.add("on");
+          document.getElementById("picked").textContent = j.t;
+          document.getElementById("draft").value = j.ok
+            ? `Черновик: Здравствуйте! Могу взять «${j.t}». Срок и объём уточню после вашего ответа.`
+            : "Ниже порога — черновик не готовим.";
+          document.getElementById("copy").disabled = !j.ok;
+          if (j.ok) {
+            const b = document.createElement("div");
+            b.className = "bubble";
+            b.textContent = `Карточка владельцу: ${j.t} · score ${j.score}`;
+            dm.appendChild(b);
+          }
+        };
+        jobsEl.appendChild(row);
+      });
+    };
+    document.getElementById("clear").onclick = () => {
+      jobsEl.innerHTML = "";
+      dm.innerHTML = `<div class="bubble">Лента очищена. Collector ещё не запускали.</div>`;
+      document.getElementById("draft").value = "";
+      document.getElementById("copy").disabled = true;
+    };
+    document.getElementById("copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(document.getElementById("draft").value); }
+      catch { document.getElementById("draft").select(); }
+    };
+  </script>
+</body>
+</html>

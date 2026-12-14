@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parser MSP — кабинет писем</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#f3ead8; --ink:#1d2430; --rule:#d7c7a8; --stamp:#b42318; --ok:#1f6b4a; }
+    * { box-sizing: border-box; }
+    body { margin:0; background: var(--paper); color: var(--ink); font-family: "Source Sans 3", sans-serif; min-height:100vh; }
+    header { display:flex; justify-content:space-between; align-items:baseline; padding:1rem 1.2rem; border-bottom: 3px double var(--ink); }
+    h1 { font-family: "Source Serif 4", serif; margin:0; font-size:1.8rem; }
+    a { color: var(--stamp); }
+    .banner { margin: .8rem 1.2rem; padding:.6rem .8rem; border:1px dashed var(--stamp); color: var(--stamp); font-size:.92rem; }
+    .desk { display:grid; grid-template-columns: 240px 1fr 280px; min-height: calc(100vh - 140px); }
+    .col { border-right:1px solid var(--rule); padding: .8rem; }
+    .mail { width:100%; text-align:left; background: transparent; border:0; border-bottom:1px solid var(--rule); padding:.7rem .2rem; cursor:pointer; font: inherit; }
+    .mail.on { background: #fff8ea; }
+    .mail b { display:block; }
+    .letter { background:#fffdf7; margin:.4rem; padding:1.1rem 1.2rem; min-height: 280px; box-shadow: 0 10px 30px rgba(40,30,10,.08); }
+    .letter h2 { font-family: "Source Serif 4", serif; margin-top:0; }
+    button.act { background: var(--ink); color: #fff8ea; border:0; padding:.65rem .9rem; cursor:pointer; font: inherit; }
+    button.act:disabled { opacity:.45; cursor:not-allowed; }
+    .field { display:flex; justify-content:space-between; gap:.6rem; border-bottom:1px dotted var(--rule); padding:.45rem 0; opacity:0; transform: translateY(6px); }
+    .field.show { opacity:1; transform:none; transition: .25s ease; }
+    .orders { margin-top:1rem; }
+    .stamp { color: var(--ok); font-weight:600; }
+    @media (max-width: 900px) { .desk { grid-template-columns: 1fr; } .col { border-right:0; border-bottom:1px solid var(--rule); } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Parser MSP · кабинет</h1>
+    <a href="../index.html#projects">← витрина</a>
+  </header>
+  <p class="banner">Демо-оболочка: письма вымышленные. Реальных ящиков, ключей OpenAI и заказов МойСклад здесь нет.</p>
+  <div class="desk">
+    <aside class="col" id="inbox"></aside>
+    <section class="col">
+      <article class="letter">
+        <h2 id="subj">Выберите письмо</h2>
+        <p id="body">Слева входящие. Затем «Извлечь поля».</p>
+        <button class="act" id="extract" disabled>Извлечь поля</button>
+      </article>
+    </section>
+    <aside class="col">
+      <strong>Поля заказа</strong>
+      <div id="fields"></div>
+      <button class="act" id="make" disabled>Создать заказ в кабинете</button>
+      <div class="orders">
+        <strong>Журнал кабинета</strong>
+        <ol id="log"></ol>
+      </div>
+    </aside>
+  </div>
+  <script>
+    const mails = [
+      { id:1, from:"demo-sklad@example.test", subj:"Заявка: кабель 40 м", body:"Нужен кабель ВВГ 3x2.5, 40 метров, доставка на склад Север. Контакт: демо.", fields:{ Контрагент:"Демо Склад", Позиция:"Кабель ВВГ 3x2.5", Колво:"40 м", Склад:"Север" } },
+      { id:2, from:"demo-office@example.test", subj:"Счёт на бумагу", body:"Просим 12 пачек A4 и 2 картриджа. Срок — пятница.", fields:{ Контрагент:"Демо Офис", Позиция:"Бумага A4", Колво:"12 пачек", Склад:"Офис" } },
+      { id:3, from:"demo-shop@example.test", subj:"Возврат позиции", body:"Вернуть 3 шт. фильтров, партия DEMO-17.", fields:{ Контрагент:"Демо Магазин", Позиция:"Фильтр", Колво:"3 шт", Склад:"Возврат" } }
+    ];
+    let current = null;
+    const inbox = document.getElementById("inbox");
+    mails.forEach(m => {
+      const b = document.createElement("button");
+      b.className = "mail";
+      b.innerHTML = `<b>${m.subj}</b><span>${m.from}</span>`;
+      b.onclick = () => {
+        current = m;
+        [...inbox.children].forEach(x => x.classList.remove("on"));
+        b.classList.add("on");
+        document.getElementById("subj").textContent = m.subj;
+        document.getElementById("body").textContent = m.body;
+        document.getElementById("extract").disabled = false;
+        document.getElementById("make").disabled = true;
+        document.getElementById("fields").innerHTML = "";
+      };
+      inbox.appendChild(b);
+    });
+    document.getElementById("extract").onclick = () => {
+      if (!current) return;
+      const box = document.getElementById("fields");
+      box.innerHTML = "";
+      Object.entries(current.fields).forEach(([k,v], i) => {
+        const row = document.createElement("div");
+        row.className = "field";
+        row.innerHTML = `<span>${k}</span><b>${v}</b>`;
+        box.appendChild(row);
+        setTimeout(() => row.classList.add("show"), 180 * (i + 1));
+      });
+      setTimeout(() => { document.getElementById("make").disabled = false; }, 180 * 5);
+    };
+    document.getElementById("make").onclick = () => {
+      if (!current) return;
+      const li = document.createElement("li");
+      li.innerHTML = `<span class="stamp">черновик</span> ${current.fields.Контрагент} · ${current.fields.Позиция} · ${current.fields.Колво}`;
+      document.getElementById("log").prepend(li);
+      document.getElementById("make").disabled = true;
+    };
+  </script>
+</body>
+</html>
