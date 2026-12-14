@@ -164,6 +164,7 @@
       background: #000;
     }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot-cap { margin: 0; color: var(--muted); font-size: 0.78rem; }
     .shot-ph {
       display: flex; align-items: center; justify-content: center;
       text-align: center; padding: 1rem;
@@ -244,8 +245,9 @@
         <h2>VibeBase</h2>
         <p class="meta">Каталог vibe/AI-проектов с поиском, фильтрами и production-деплоем.</p>
         <div class="shot">
-          <img src="./assets/vibebase-demo.webp" alt="Скриншот каталога VibeBase" width="960" height="600" />
+          <img src="./assets/vibebase-live.webp" alt="Скриншот живого каталога VibeBase" width="1440" height="960" />
         </div>
+        <p class="shot-cap">Живой demo · vibehub-topaz.vercel.app</p>
         <div class="tags">
           <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
           <span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
@@ -264,7 +266,10 @@
       <article class="card">
         <h2>Parser MSP</h2>
         <p class="meta">Письма → AI-структура полей → заказ в МойСклад + SaaS-кабинет.</p>
-        <div class="shot shot-ph">Публичного скрина нет · demo по запросу</div>
+        <div class="shot">
+          <img src="./assets/parser-msp-shell.webp" alt="Скриншот оболочки кабинета Parser MSP" width="1440" height="960" />
+        </div>
+        <p class="shot-cap">Скриншот оболочки витрины · исходники private</p>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span>
           <span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">React</span>
@@ -282,7 +287,10 @@
       <article class="card">
         <h2>TradeSystem</h2>
         <p class="meta">Paper trading, multi-agent research и operator UI; LIVE off by default.</p>
-        <div class="shot shot-ph">Нет публичного trading endpoint · paper по запросу</div>
+        <div class="shot">
+          <img src="./assets/trade-system-shell.webp" alt="Скриншот оболочки operator glass TradeSystem" width="1440" height="960" />
+        </div>
+        <p class="shot-cap">Скриншот paper-оболочки · LIVE выключен</p>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
           <span class="tag">React</span><span class="tag">Vite</span><span class="tag">pytest</span>
@@ -300,7 +308,10 @@
       <article class="card">
         <h2>Jobfinder</h2>
         <p class="meta">Telegram-заказы → LLM-фильтр → личное DM с карточкой и черновиком отклика.</p>
-        <div class="shot shot-ph">Нет публичного URL · локальная панель</div>
+        <div class="shot">
+          <img src="./assets/jobfinder-shell.webp" alt="Скриншот оболочки Jobfinder: ops-панель и DM владельца" width="1440" height="960" />
+        </div>
+        <p class="shot-cap">Скриншот оболочки витрины · нет публичного URL</p>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
           <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span>
@@ -318,7 +329,10 @@
       <article class="card">
         <h2>Aether VPN</h2>
         <p class="meta">Собственный VPN / zero-trust: daemon, desktop GUI и web UI.</p>
-        <div class="shot shot-ph">Нет публичного URL · walkthrough по запросу</div>
+        <div class="shot">
+          <img src="./assets/aether-vpn-shell.webp" alt="Скриншот HUD-оболочки Aether VPN" width="1440" height="960" />
+        </div>
+        <p class="shot-cap">Скриншот локального HUD · не живой VPN</p>
         <div class="tags">
           <span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span>
           <span class="tag">Docker</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
@@ -336,7 +350,10 @@
       <article class="card">
         <h2>Meshatter</h2>
         <p class="meta">Локальный P2P-мессенджер: клиентский UI и Docker relay.</p>
-        <div class="shot shot-ph">Публичный demo не подтверждён · walkthrough по запросу</div>
+        <div class="shot">
+          <img src="./assets/meshatter-shell.webp" alt="Скриншот mesh-оболочки Meshatter" width="1440" height="960" />
+        </div>
+        <p class="shot-cap">Скриншот оболочки витрины · публичный хост не подтверждён</p>
         <div class="tags">
           <span class="tag">libp2p</span><span class="tag">Vite</span><span class="tag">React</span>
           <span class="tag">Docker</span>

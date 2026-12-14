@@ -91,7 +91,7 @@
 
 HTML-карточки для клика с лендинга: [`projects/vibebase.html`](./projects/vibebase.html), [`projects/parser-msp.html`](./projects/parser-msp.html), [`projects/trade-system.html`](./projects/trade-system.html), [`projects/jobfinder.html`](./projects/jobfinder.html), [`projects/aether-vpn.html`](./projects/aether-vpn.html), [`projects/meshatter.html`](./projects/meshatter.html). Markdown-карточки сохранены.
 
-Рабочие оболочки (локальный кликабельный демо-UI, не прод и не исходники): [`shells/vibebase.html`](./shells/vibebase.html), [`shells/parser-msp.html`](./shells/parser-msp.html), [`shells/trade-system.html`](./shells/trade-system.html), [`shells/jobfinder.html`](./shells/jobfinder.html), [`shells/aether-vpn.html`](./shells/aether-vpn.html), [`shells/meshatter.html`](./shells/meshatter.html). С лендинга — кнопка «Открыть оболочку».
+Рабочие оболочки (локальный кликабельный демо-UI, не прод и не исходники): [`shells/vibebase.html`](./shells/vibebase.html), [`shells/parser-msp.html`](./shells/parser-msp.html), [`shells/trade-system.html`](./shells/trade-system.html), [`shells/jobfinder.html`](./shells/jobfinder.html), [`shells/aether-vpn.html`](./shells/aether-vpn.html), [`shells/meshatter.html`](./shells/meshatter.html). С лендинга — кнопка «Открыть оболочку». На карточках стоят реальные скриншоты: живой каталог VibeBase и кадры оболочек остальных проектов.
 
 Пустые репозитории `tax-optimizer-frontend` / `tax-optimizer-backend` на витрину не выносим: кода нет.
 
