@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jobfinder — карточка · Portfolio Mirror</title>
+  <meta name="description" content="Jobfinder: Telegram-заказы, LLM-фильтр, личное DM. Нет публичного URL." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/card.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
+      <nav>
+        <a href="../index.html#projects">Все проекты</a>
+        <a href="../index.html#access">Контакт</a>
+      </nav>
+    </header>
+    <article class="card">
+      <h1>Jobfinder</h1>
+      <p class="meta">Автопоиск фриланс-заказов в Telegram → LLM-проверка → личное DM с карточкой и черновиком отклика.</p>
+      <div class="shot shot-ph">Нет публичного URL · локальная панель и Actions cron</div>
+      <h2>Demo</h2>
+      <p>Live URL нет. Прогон: локальная NiceGUI-панель + GitHub Actions cron.<br />
+      Исходники: private — walkthrough / invite по запросу.</p>
+      <h2>Стек (названия)</h2>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
+        <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span>
+        <span class="tag">Playwright</span>
+      </div>
+      <h2>UI (описание без исходников)</h2>
+      <ul>
+        <li>Collector по расписанию: allow-list чатов → фильтр → LLM → SQLite</li>
+        <li>Notifier шлёт карточки только владельцу; отклик пользователь отправляет вручную</li>
+        <li>Локальная панель: статус, заказы, config, логи</li>
+      </ul>
+      <p class="role"><strong>Роль:</strong> Python automation + AI-filter + NiceGUI ops</p>
+      <p class="ai">AI: DeepSeek скорит заказы и черновит отклик; DM только владельцу (fail-closed).</p>
+      <h2>Честность</h2>
+      <ul>
+        <li>Публичного demo URL нет.</li>
+        <li>Репо остаётся private.</li>
+        <li>Бот не пишет от имени пользователя сторонним людям.</li>
+      </ul>
+      <div class="links">
+        <a href="./jobfinder.md">Markdown</a>
+        <a href="../index.html#projects">Назад к витрине</a>
+        <span style="color:var(--muted)">нет публичного URL · исходники private</span>
+      </div>
+    </article>
+    <footer>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+    </footer>
+  </div>
+</body>
+</html>
