@@ -3,31 +3,42 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Aether VPN — HUD оболочки</title>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet" />
+  <title>Aether VPN — HUD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#02060a; --cyan:#3cf0ff; --blue:#3d7dff; --ink:#e8fbff; --mute:#7ea0ad; }
+    :root { --bg:#01050a; --cyan:#3cf0ff; --blue:#3d7dff; --ink:#e8fbff; --mute:#7ea0ad; }
     * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; color: var(--ink); font-family: Rajdhani, sans-serif; background:
-      radial-gradient(circle at 50% 40%, rgba(61,125,255,.18), transparent 42%), var(--bg); }
-    header { display:flex; justify-content:space-between; padding:1rem 1.2rem; font-family: Orbitron, sans-serif; letter-spacing:.08em; }
+    body {
+      margin:0; min-height:100vh; color: var(--ink); font-family: Rajdhani, sans-serif;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(61,125,255,.2), transparent 38%),
+        radial-gradient(circle at 80% 10%, rgba(60,240,255,.08), transparent 30%),
+        var(--bg);
+    }
+    header { display:flex; justify-content:space-between; padding:1.05rem 1.3rem; font-family: Orbitron, sans-serif; letter-spacing:.12em; font-size:.92rem; }
     a { color: var(--cyan); }
-    .hud { display:grid; grid-template-columns: 1fr 280px; gap:1rem; padding: 0 1.2rem 1.4rem; }
-    .stage { border:1px solid rgba(60,240,255,.25); min-height: 520px; position:relative; display:grid; place-items:center; overflow:hidden; }
-    .orb { width: 220px; height:220px; border-radius:50%; border:2px solid var(--cyan); display:grid; place-items:center; box-shadow: 0 0 40px rgba(60,240,255,.25); transition: .4s ease; }
-    .orb.on { box-shadow: 0 0 70px rgba(60,240,255,.55); background: radial-gradient(circle, rgba(60,240,255,.18), transparent 70%); }
-    .orb b { font-family: Orbitron, sans-serif; font-size:1.1rem; }
-    .ring { position:absolute; inset: 40px; border:1px dashed rgba(60,240,255,.2); border-radius:50%; animation: spin 18s linear infinite; }
+    .hud { display:grid; grid-template-columns: 1fr 300px; gap:1rem; padding: 0 1.3rem 1.5rem; }
+    .stage { border:1px solid rgba(60,240,255,.28); min-height: 560px; position:relative; display:grid; place-items:center; overflow:hidden; background: radial-gradient(circle at 50% 50%, rgba(8,24,36,.2), rgba(1,5,10,.9)); }
+    .stage:before, .stage:after { content:""; position:absolute; border:1px solid rgba(60,240,255,.12); border-radius:50%; }
+    .stage:before { inset: 48px; }
+    .stage:after { inset: 110px; }
+    .orb { width: 230px; height:230px; border-radius:50%; border:2px solid var(--cyan); display:grid; place-items:center; box-shadow: 0 0 40px rgba(60,240,255,.22); transition: .4s ease; z-index:2; background: rgba(2,10,16,.55); }
+    .orb.on { box-shadow: 0 0 90px rgba(60,240,255,.55); background: radial-gradient(circle, rgba(60,240,255,.22), rgba(2,10,16,.7) 70%); }
+    .orb b { font-family: Orbitron, sans-serif; font-size:1.15rem; letter-spacing:.16em; }
+    .ring { position:absolute; width: 360px; height:360px; border:1px dashed rgba(60,240,255,.22); border-radius:50%; animation: spin 18s linear infinite; }
+    .sweep { position:absolute; width: 360px; height:360px; border-radius:50%; background: conic-gradient(from 0deg, transparent 0 78%, rgba(60,240,255,.28) 92%, transparent 100%); animation: spin 4.5s linear infinite; mix-blend-mode: screen; }
     @keyframes spin { to { transform: rotate(360deg); } }
     .side { display:flex; flex-direction:column; gap:.7rem; }
-    .panel { border:1px solid rgba(60,240,255,.2); padding:.8rem; }
-    button { font-family: Orbitron, sans-serif; background: transparent; color: var(--cyan); border:1px solid var(--cyan); padding:.6rem; cursor:pointer; }
-    button:disabled { opacity:.4; }
-    .meter { height:8px; background:#123; margin-top:.35rem; }
-    .meter i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width .4s; }
-    .log { font-size:1rem; color: var(--mute); min-height: 6rem; }
-    .warn { color:#ffd27a; padding: 0 1.2rem .8rem; }
-    @media (max-width: 860px) { .hud { grid-template-columns: 1fr; } }
+    .panel { border:1px solid rgba(60,240,255,.22); padding:.85rem; background: rgba(4,16,24,.55); }
+    button { font-family: Orbitron, sans-serif; background: transparent; color: var(--cyan); border:1px solid var(--cyan); padding:.7rem; cursor:pointer; letter-spacing:.12em; }
+    button:hover { background: rgba(60,240,255,.08); box-shadow: 0 0 18px rgba(60,240,255,.2); }
+    button:disabled { opacity:.38; }
+    .meter { height:8px; background:#0d2430; margin-top:.4rem; overflow:hidden; }
+    .meter i { display:block; height:100%; width:0; background: linear-gradient(90deg, var(--blue), var(--cyan)); transition: width .45s ease; box-shadow: 0 0 12px rgba(60,240,255,.6); }
+    .log { font-size:1.02rem; color: var(--mute); min-height: 6.2rem; line-height:1.35; }
+    .warn { color:#ffd27a; padding: 0 1.3rem .85rem; }
+    .tiny { font-family: Orbitron, sans-serif; font-size:.7rem; letter-spacing:.14em; color: var(--cyan); }
+    @media (max-width: 900px) { .hud { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -38,20 +49,21 @@
   <p class="warn">Демо-оболочка статуса. Это не VPN-клиент и не живой туннель. SLA и failover не заявляются.</p>
   <div class="hud">
     <div class="stage">
+      <div class="sweep"></div>
       <div class="ring"></div>
       <div class="orb" id="orb"><b id="state">IDLE</b></div>
     </div>
     <div class="side">
       <div class="panel">
-        <div>Транспорт</div>
-        <select id="transport" style="width:100%; margin-top:.4rem; background:#041018; color:#e8fbff; border:1px solid #245; padding:.4rem;">
+        <div class="tiny">TRANSPORT</div>
+        <select id="transport" style="width:100%; margin-top:.45rem; background:#041018; color:#e8fbff; border:1px solid #245; padding:.5rem; font: inherit;">
           <option>WireGuard</option>
           <option>QUIC fallback</option>
           <option>TCP 443 fallback</option>
         </select>
       </div>
-      <div class="panel">Health <div class="meter"><i id="health"></i></div></div>
-      <div class="panel">Handshake <div class="meter"><i id="hs"></i></div></div>
+      <div class="panel"><div class="tiny">HEALTH</div><div class="meter"><i id="health"></i></div></div>
+      <div class="panel"><div class="tiny">HANDSHAKE</div><div class="meter"><i id="hs"></i></div></div>
       <button id="connect">CONNECT</button>
       <button id="drop" disabled>DISCONNECT</button>
       <div class="panel log" id="log">Готов к локальному сценарию.</div>
