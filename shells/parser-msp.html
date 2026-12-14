@@ -3,50 +3,92 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Parser MSP — кабинет писем</title>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <title>Parser MSP — входящий стол</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --paper:#efe4cc; --ink:#1a2230; --rule:#cbb892; --stamp:#9e1b14; --ok:#1c6846; --sheet:#fffaf0; }
+    :root {
+      --bg: #12151a;
+      --panel: #1a1f26;
+      --ink: #e8edf2;
+      --mute: #8b97a6;
+      --copper: #d08a4c;
+      --line: rgba(208,138,76,.28);
+      --ok: #7dcea0;
+      --bad: #e07a5f;
+    }
     * { box-sizing: border-box; }
     body {
-      margin:0; color: var(--ink); font-family: "Source Sans 3", sans-serif; min-height:100vh;
+      margin: 0; min-height: 100vh; color: var(--ink);
+      font-family: "Schibsted Grotesk", sans-serif;
       background:
-        radial-gradient(800px 400px at 10% 0%, rgba(255,255,255,.55), transparent 50%),
-        repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(90,70,30,.05) 28px),
-        var(--paper);
+        radial-gradient(900px 420px at 0% 0%, rgba(208,138,76,.16), transparent 55%),
+        radial-gradient(700px 380px at 100% 100%, rgba(40,70,90,.35), transparent 50%),
+        linear-gradient(180deg, #171b21, var(--bg));
     }
-    header { display:flex; justify-content:space-between; align-items:flex-end; padding:1.1rem 1.3rem .9rem; border-bottom: 4px double var(--ink); }
-    .kicker { letter-spacing:.18em; text-transform:uppercase; font-size:.72rem; color: var(--stamp); }
-    h1 { font-family: "Source Serif 4", serif; margin:.15rem 0 0; font-size: clamp(1.8rem, 3vw, 2.5rem); letter-spacing:-.03em; }
-    a { color: var(--stamp); }
-    .banner { margin: .85rem 1.3rem; padding:.7rem .9rem; border:1px dashed var(--stamp); color: var(--stamp); font-size:.92rem; background: rgba(255,250,240,.55); }
-    .desk { display:grid; grid-template-columns: 260px 1fr 300px; min-height: calc(100vh - 168px); border-top:1px solid var(--rule); }
-    .col { border-right:1px solid var(--rule); padding: .85rem .9rem 1.2rem; }
-    .col h3 { margin:.1rem 0 .6rem; font-family: "Source Serif 4", serif; font-size:1rem; }
-    .mail { width:100%; text-align:left; background: transparent; border:0; border-bottom:1px solid var(--rule); padding:.75rem .15rem; cursor:pointer; font: inherit; transition: background .15s; }
-    .mail:hover { background: rgba(255,250,240,.7); }
-    .mail.on { background: var(--sheet); box-shadow: inset 3px 0 0 var(--stamp); padding-left:.55rem; }
-    .mail b { display:block; }
-    .mail span { color:#5c5344; font-size:.86rem; }
+    header {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;
+      padding: 1.15rem 1.4rem .95rem; border-bottom: 1px solid var(--line);
+    }
+    .kicker { color: var(--copper); letter-spacing: .2em; text-transform: uppercase; font-size: .7rem; }
+    h1 { font-family: Newsreader, serif; font-weight: 700; margin: .15rem 0 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+    a { color: var(--copper); }
+    .banner {
+      margin: .85rem 1.4rem 0; padding: .65rem .85rem;
+      border-left: 3px solid var(--copper); color: #f0d2b4; background: rgba(208,138,76,.08);
+      font-size: .92rem;
+    }
+    .desk { display: grid; grid-template-columns: 280px 1fr 320px; min-height: calc(100vh - 168px); margin-top: .9rem; }
+    .col { padding: .2rem 1rem 1.3rem; }
+    .col + .col { border-left: 1px solid rgba(255,255,255,.06); }
+    h3 { margin: .4rem 0 .7rem; font-family: Newsreader, serif; font-size: 1.15rem; font-weight: 500; }
+    .mail {
+      width: 100%; text-align: left; background: transparent; color: inherit; border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.07); padding: .85rem .15rem; cursor: pointer; font: inherit;
+      transition: background .18s ease, transform .18s ease;
+    }
+    .mail:hover { background: rgba(255,255,255,.03); }
+    .mail.on { background: rgba(208,138,76,.1); box-shadow: inset 3px 0 0 var(--copper); padding-left: .65rem; }
+    .mail b { display: block; font-weight: 700; }
+    .mail span { color: var(--mute); font-size: .82rem; }
     .letter {
-      background: var(--sheet); margin:.35rem; padding:1.3rem 1.35rem 1.4rem; min-height: 340px;
-      box-shadow: 0 18px 40px rgba(40,30,10,.12), 0 1px 0 #fff inset;
-      position:relative;
+      background: linear-gradient(180deg, #222833, #1b2129);
+      min-height: 420px; padding: 1.4rem 1.45rem 1.5rem; border: 1px solid rgba(255,255,255,.06);
+      box-shadow: 0 24px 50px rgba(0,0,0,.28);
+      animation: rise .45s ease both;
     }
-    .letter:before { content:""; position:absolute; left:0; top:0; bottom:0; width:10px; background: linear-gradient(#f3e2b8, #e7d3a4); }
-    .letter h2 { font-family: "Source Serif 4", serif; margin-top:0; font-size:1.55rem; }
-    .fromline { color:#6a5f4d; font-size:.9rem; margin-bottom:.8rem; }
-    button.act { background: var(--ink); color: #fff8ea; border:0; padding:.7rem 1rem; cursor:pointer; font: inherit; letter-spacing:.02em; }
-    button.act:hover { background:#2a3548; }
-    button.act:disabled { opacity:.4; cursor:not-allowed; }
-    .field { display:flex; justify-content:space-between; gap:.6rem; border-bottom:1px dotted var(--rule); padding:.5rem 0; opacity:0; transform: translateY(8px); }
-    .field.show { opacity:1; transform:none; transition: .28s ease; }
-    .orders { margin-top:1rem; }
-    .stamp { display:inline-block; color: var(--ok); font-weight:700; border:1.5px solid var(--ok); padding:.05rem .35rem; transform: rotate(-6deg); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .fromline { color: var(--mute); font-size: .88rem; margin-bottom: .55rem; }
+    .letter h2 { font-family: Newsreader, serif; margin: 0 0 .7rem; font-size: 1.85rem; letter-spacing: -.03em; }
+    #body { color: #d5dde6; line-height: 1.55; max-width: 42rem; }
+    .steps { display: flex; gap: .4rem; margin: 1rem 0; }
+    .steps i { flex: 1; height: 3px; background: #2c3440; }
+    .steps i.on { background: var(--copper); }
+    button.act {
+      background: var(--copper); color: #1a120c; border: 0; padding: .72rem 1.05rem;
+      cursor: pointer; font: inherit; font-weight: 700; letter-spacing: .02em;
+    }
+    button.act:hover { filter: brightness(1.06); }
+    button.act:disabled { opacity: .38; cursor: not-allowed; }
+    .field {
+      display: grid; grid-template-columns: 1fr auto; gap: .5rem;
+      border-bottom: 1px solid rgba(255,255,255,.07); padding: .58rem 0;
+      opacity: 0; transform: translateY(8px);
+    }
+    .field.show { opacity: 1; transform: none; transition: .3s ease; }
+    .field span { color: var(--mute); }
+    .orders { margin-top: 1.15rem; }
+    .stamp {
+      display: inline-block; color: var(--ok); border: 1px solid var(--ok);
+      padding: .05rem .4rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+    }
     #log { padding-left: 1.1rem; }
-    #log li { margin:.45rem 0; animation: stampin .35s ease both; }
-    @keyframes stampin { from { opacity:0; transform: scale(1.08); } to { opacity:1; transform:none; } }
-    @media (max-width: 960px) { .desk { grid-template-columns: 1fr; } .col { border-right:0; border-bottom:1px solid var(--rule); } }
+    #log li { margin: .5rem 0; animation: rise .3s ease both; }
+    .hint { color: var(--mute); font-size: .84rem; margin-top: .8rem; }
+    @media (max-width: 980px) {
+      .desk { grid-template-columns: 1fr; }
+      .col + .col { border-left: 0; border-top: 1px solid rgba(255,255,255,.06); }
+    }
   </style>
 </head>
 <body>
@@ -67,7 +109,8 @@
       <article class="letter">
         <div class="fromline" id="fromline">канцелярия · ожидание письма</div>
         <h2 id="subj">Выберите письмо</h2>
-        <p id="body">Слева входящие. Затем «Извлечь поля».</p>
+        <p id="body">Слева входящие. Затем «Извлечь поля» — кабинет собирает черновик заказа, без записи во внешнюю систему.</p>
+        <div class="steps" aria-hidden="true"><i id="s1"></i><i id="s2"></i><i id="s3"></i></div>
         <button class="act" id="extract" disabled>Извлечь поля</button>
       </article>
     </section>
@@ -75,6 +118,7 @@
       <h3>Поля заказа</h3>
       <div id="fields"></div>
       <button class="act" id="make" disabled>Создать заказ в кабинете</button>
+      <p class="hint">Черновик остаётся в этой вкладке.</p>
       <div class="orders">
         <h3>Журнал кабинета</h3>
         <ol id="log"></ol>
@@ -89,6 +133,7 @@
     ];
     let current = null;
     const inbox = document.getElementById("inbox");
+    const mark = (n) => ["s1","s2","s3"].forEach((id, i) => document.getElementById(id).classList.toggle("on", i < n));
     mails.forEach(m => {
       const b = document.createElement("button");
       b.className = "mail";
@@ -103,6 +148,7 @@
         document.getElementById("extract").disabled = false;
         document.getElementById("make").disabled = true;
         document.getElementById("fields").innerHTML = "";
+        mark(1);
       };
       inbox.appendChild(b);
     });
@@ -110,6 +156,7 @@
       if (!current) return;
       const box = document.getElementById("fields");
       box.innerHTML = "";
+      mark(2);
       Object.entries(current.fields).forEach(([k,v], i) => {
         const row = document.createElement("div");
         row.className = "field";
@@ -125,6 +172,7 @@
       li.innerHTML = `<span class="stamp">черновик</span> ${current.fields.Контрагент} · ${current.fields.Позиция} · ${current.fields.Колво}`;
       document.getElementById("log").prepend(li);
       document.getElementById("make").disabled = true;
+      mark(3);
     };
   </script>
 </body>
