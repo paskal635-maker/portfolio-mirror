@@ -1,28 +1,36 @@
-# VibeBase
+# VibeBase / VibeHub
 
-> Каталог vibe-code и AI-проектов: найти / отфильтровать / открыть карточку — без обязательной регистрации на проде.
+> Репозиторий `vibebase` начинался как каталог vibe-code проектов, а сейчас это публичный сайт VibeHub (услуги, прайс, портфолио, FAQ) и Telegram-бот для заявок `@VibeBase_bbbot`.
 
 ## Demo
-- **Production:** https://vibehub-topaz.vercel.app  
+- **Production (VibeHub):** https://vibebase.vercel.app  
 - **Исходники:** private (`paskal635-maker/vibebase`) — по запросу walkthrough / invite
 
 ## Стек (названия)
-Next.js · React · TypeScript · Prisma · PostgreSQL · Docker · GitHub Actions · Vercel / Neon
+Next.js · React · TypeScript · Prisma · PostgreSQL · Docker · GitHub Actions · Vercel / Neon · aiogram 3 (бот) · Railway
 
-## UI (что видит рекрутер на demo)
-- Тёмный лендинг с брендом **VibeBase** и навигацией каталога  
-- Hero: «Каталог Вайб-Код Проектов», поиск и фильтры (категория / сортировка / цена)  
-- Теги технологий (`#ai`, `#nextjs`, `#saas`, …) и CTA «Добавить проект» / «Все проекты»  
-- Каталог открыт для просмотра; платежи/личный кабинет на проде сужены (directory / STATIC_ONLY)
+## Что на живом сайте
+- Hero «Python-автоматизация и AI-агенты», CTA на оценку задачи и прямой контакт в Telegram `@Nickadrenalin`
+- Услуги со сроками, прайс-ориентиры, портфолио (Jobfinder), FAQ и честный блок про отсутствие коммерческого стажа в найме
+- Лендинг статичен (STATIC_ONLY): серверные `/api/*` закрыты, кроме health; кабинет и оплата отключены
+- Бот: источники заявок через deep-link, лид-карточки с экранированием полей, статистика только владельцу
 
-![VibeBase demo](../assets/vibebase-demo.webp)
+## Как проверял
+Аудит кода и живого сайта: `npm audit` / `pip-audit`, сборка с пустым env, проверка мобильной вёрстки. Найдено: обрезанные цены на телефоне, устаревший Next.js, красный prod-монитор. По ним оформлены fix-PR.
+
+![VibeHub live](../assets/vibehub-live.webp)
+
+Первая версия продукта (каталог):
+
+![VibeBase catalog v1](../assets/vibebase-demo.webp)
 
 ## Роль автора
-Fullstack: UI каталога, API/данные, CI/CD, Docker, production-деплой и compliance-tradeoff (каталог без лишнего сбора ПДн).
+Fullstack: лендинг и бот, CI/CD, деплой Vercel + Railway, безопасные defaults (статичный сайт, owner-gated бот) и compliance-tradeoff (без лишнего сбора ПДн).
 
 ## AI-практика (одна фраза)
-Тема продукта — vibe coding; скорость итераций с Cursor закрыта жёсткими CI/security гейтами до кликабельного production.
+Cursor ускоряет сборку; секреты, доступы и логи проверяю вручную, находки аудита оформляю PR. Это моё prod, а не клиентский заказ.
 
 ## Честность
-- Live demo публичен; **репо остаётся private** (полный platform-код не выкладываем).  
-- На проде сознательно урезан scope относительно «полного marketplace» в пользу безопасной витрины.
+- Сайт публичен; **репо остаётся private**.  
+- Заявок и оплат от клиентов на момент публикации не заявляю; цены на сайте — ориентиры.  
+- Оболочка «каталог» на витрине — первая версия продукта, а не нынешний сайт.

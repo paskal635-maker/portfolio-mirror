@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>VibeBase — карточка · Portfolio Mirror</title>
+  <title>VibeBase / VibeHub — карточка · Portfolio Mirror</title>
   <meta name="description" content="VibeBase: каталог vibe/AI-проектов. Стек на уровне названий, исходники private." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,55 +16,65 @@
       <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
       <nav>
         <a href="../index.html#projects">Все проекты</a>
-        <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <a href="https://vibebase.vercel.app" target="_blank" rel="noopener">Живой сайт</a>
         <a href="../index.html#access">Контакт</a>
       </nav>
     </header>
     <article class="card">
-      <h1>VibeBase</h1>
-      <p class="meta">Каталог vibe-code и AI-проектов: найти / отфильтровать / открыть карточку — без обязательной регистрации на проде.</p>
+      <h1>VibeBase / VibeHub</h1>
+      <p class="meta">Репозиторий <code>vibebase</code> начинался как каталог vibe-code проектов, а сейчас это публичный сайт VibeHub (услуги, прайс, портфолио, FAQ) и Telegram-бот для заявок <code>@VibeBase_bbbot</code>.</p>
       <div class="shots">
         <div class="shot">
-          <img src="../assets/vibebase-live.webp" alt="Скриншот живого каталога VibeBase" width="1440" height="960" />
+          <img src="../assets/vibehub-live.webp" alt="Скриншот живого сайта VibeHub" width="1440" height="960" />
         </div>
-        <p class="shot-cap">Живой demo · vibehub-topaz.vercel.app</p>
+        <p class="shot-cap">Живой сайт VibeHub · vibebase.vercel.app</p>
+        <div class="shot">
+          <img src="../assets/vibebase-live.webp" alt="Скриншот первой версии: каталог VibeBase" width="1440" height="960" />
+        </div>
+        <p class="shot-cap">Первая версия продукта: каталог (архивный скриншот)</p>
         <div class="shot">
           <img src="../assets/vibebase-shell.webp" alt="Скриншот оболочки каталога VibeBase" width="1440" height="960" />
         </div>
-        <p class="shot-cap">Скриншот оболочки витрины</p>
+        <p class="shot-cap">Скриншот оболочки каталога v1 (демо-данные)</p>
       </div>
       <h2>Demo</h2>
-      <p>Production: <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">vibehub-topaz.vercel.app</a><br />
+      <p>Production (VibeHub): <a href="https://vibebase.vercel.app" target="_blank" rel="noopener">vibebase.vercel.app</a><br />
       Исходники: private — walkthrough / invite по запросу.</p>
       <h2>Стек (названия)</h2>
       <div class="tags">
         <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
         <span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-        <span class="tag">GitHub Actions</span><span class="tag">Vercel</span><span class="tag">Neon</span>
+        <span class="tag">GitHub Actions</span><span class="tag">Vercel</span><span class="tag">Neon</span><span class="tag">aiogram</span><span class="tag">Railway</span>
       </div>
-      <h2>UI (что видит рекрутер на demo)</h2>
+      <h2>Что на живом сайте</h2>
       <ul>
-        <li>Тёмный лендинг с брендом VibeBase и навигацией каталога</li>
-        <li>Hero: «Каталог Вайб-Код Проектов», поиск и фильтры (категория / сортировка / цена)</li>
-        <li>Теги технологий и CTA «Добавить проект» / «Все проекты»</li>
-        <li>Каталог открыт для просмотра; платежи/личный кабинет на проде сужены (directory / STATIC_ONLY)</li>
+        <li>Hero «Python-автоматизация и AI-агенты», CTA на оценку задачи и прямой контакт в Telegram</li>
+        <li>Услуги со сроками, прайс-ориентиры, портфолио (Jobfinder), FAQ и честный блок «коммерческого стажа в найме нет»</li>
+        <li>Лендинг статичен (STATIC_ONLY): серверные <code>/api/*</code> закрыты, кроме health; кабинет и оплата отключены</li>
+        <li>Бот на aiogram 3: источники заявок через deep-link, лид-карточки с экранированием полей, статистика только владельцу</li>
+      </ul>
+      <h2>Как проверял</h2>
+      <ul>
+        <li>Аудит кода и живого сайта: <code>npm audit</code> / <code>pip-audit</code>, сборка с пустым env, проверка мобильной вёрстки</li>
+        <li>Найдено: обрезанные цены на телефоне, устаревший Next.js, красный prod-монитор; по ним оформлены fix-PR</li>
       </ul>
       <p class="role"><strong>Роль:</strong> fullstack + деплой + UX</p>
-      <p class="ai">AI: продукт про vibe coding; CI/security доведены до кликабельного prod.</p>
+      <p class="ai">AI: Cursor ускоряет сборку, а секреты, доступы и логи проверяю вручную; своё prod, не клиентский заказ.</p>
       <h2>Честность</h2>
       <ul>
-        <li>Live demo публичен; репо остаётся private.</li>
-        <li>На проде сознательно урезан scope относительно «полного marketplace» в пользу безопасной витрины.</li>
+        <li>Сайт публичен; репозиторий остаётся private.</li>
+        <li>Заявок и оплат от клиентов на момент публикации не заявляю; цены на сайте — ориентиры.</li>
+        <li>Оболочка «каталог» на этой витрине — первая версия продукта, а не нынешний сайт.</li>
       </ul>
       <div class="links">
-        <a class="shell" href="../shells/vibebase.html">Открыть оболочку</a>
-        <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
+        <a class="shell" href="https://vibebase.vercel.app" target="_blank" rel="noopener">Открыть сайт</a>
+        <a href="../shells/vibebase.html">Каталог v1 (оболочка)</a>
         <a href="./vibebase.md">Markdown</a>
         <a href="../index.html#projects">Назад к витрине</a>
       </div>
     </article>
     <footer>
-      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="https://t.me/Nickadrenalin" target="_blank" rel="noopener">@Nickadrenalin</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
     </footer>
   </div>
 </body>

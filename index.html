@@ -4,10 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Никита Ажгибесов — AI-first Fullstack · Portfolio Mirror</title>
-  <meta name="description" content="Публичная витрина проектов без исходников: VibeBase, Parser MSP, TradeSystem, Jobfinder, Aether VPN, Meshatter." />
+  <meta name="description" content="Свои продукты в проде и pet-проекты, собранные с Cursor: Jobfinder, VibeBase / VibeHub, Parser MSP, TradeSystem, Aether VPN, Meshatter. Без коммерческого найма и выдуманного стажа." />
+  <meta name="theme-color" content="#0b1210" />
+  <meta property="og:title" content="Никита Ажгибесов — AI-first Fullstack" />
+  <meta property="og:description" content="Свои продукты в проде, Cursor + ручное ревью. Контакт: @Nickadrenalin." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg0: #0b1210;
@@ -25,6 +29,8 @@
       margin: 0;
       color: var(--ink);
       font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.5;
       background:
         radial-gradient(900px 480px at 12% -10%, rgba(255, 122, 24, 0.22), transparent 60%),
         radial-gradient(800px 520px at 90% 0%, rgba(61, 214, 198, 0.14), transparent 55%),
@@ -33,10 +39,12 @@
     }
     a { color: var(--accent-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
     a:hover { color: #fff; }
+    a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; border-radius: 6px; }
+    code { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.85em; color: #cfe7dc; }
     .wrap { width: min(1080px, calc(100% - 2rem)); margin: 0 auto; }
     header {
       padding: 1.25rem 0 0;
-      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
       animation: rise 0.7s ease both;
     }
     .brand {
@@ -46,45 +54,46 @@
       font-size: 1.15rem;
     }
     .brand span { color: var(--accent); }
-    nav { display: flex; gap: 0.9rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.92rem; color: var(--muted); }
     nav a { color: inherit; text-decoration: none; }
     nav a:hover { color: var(--ink); }
-    .hero {
-      padding: 4.5rem 0 2.5rem;
-      animation: rise 0.8s ease 0.08s both;
-    }
+
+    .hero { padding: 4rem 0 2rem; animation: rise 0.8s ease 0.08s both; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.5rem;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.8rem;
       color: var(--accent);
-      font-weight: 600;
-      font-size: 0.85rem;
-      letter-spacing: 0.04em;
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-weight: 500;
+      font-size: 0.8rem;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
     }
+    .eyebrow .sep { color: var(--muted); }
     h1 {
-      margin: 0.7rem 0 0.8rem;
+      margin: 1rem 0 1.1rem;
       font-family: Manrope, sans-serif;
       font-weight: 800;
       letter-spacing: -0.045em;
-      font-size: clamp(2.1rem, 5vw, 3.4rem);
-      line-height: 1.05;
-      max-width: 14ch;
+      font-size: clamp(2.25rem, 5.6vw, 4rem);
+      line-height: 1.04;
+      max-width: 19ch;
+      text-wrap: balance;
     }
+    h1 em { font-style: normal; color: var(--accent); }
     .lead {
       margin: 0;
-      max-width: 42rem;
+      max-width: 40rem;
       color: var(--muted);
-      font-size: 1.08rem;
-      line-height: 1.55;
+      font-size: 1.12rem;
+      line-height: 1.6;
+      text-wrap: pretty;
     }
-    .cta {
-      display: flex; flex-wrap: wrap; gap: 0.75rem;
-      margin-top: 1.6rem;
-    }
+    .lead strong { color: var(--ink); font-weight: 600; }
+    .cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.7rem; }
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
       border-radius: 999px;
-      padding: 0.72rem 1.15rem;
+      padding: 0.78rem 1.3rem;
       font-weight: 600;
       text-decoration: none;
       border: 1px solid transparent;
@@ -95,51 +104,18 @@
     .btn-primary:hover { background: #ff8d3b; color: #1a0d04; }
     .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
     .btn-ghost:hover { border-color: rgba(232,242,236,0.35); color: #fff; }
-    .notice {
-      margin: 1.5rem 0 0;
-      padding: 0.85rem 1rem;
-      border: 1px dashed rgba(255,122,24,0.45);
-      border-radius: 12px;
-      color: #ffd2ad;
-      background: rgba(255,122,24,0.08);
-      font-size: 0.95rem;
-      max-width: 46rem;
-      animation: rise 0.8s ease 0.16s both;
+
+    .facts {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      margin: 2.4rem 0 0; max-width: 46rem;
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: var(--line);
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1rem;
-      padding: 1.5rem 0 3.5rem;
-    }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: 1fr; }
-      h1 { max-width: none; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 1.2rem 1.2rem 1.3rem;
-      backdrop-filter: blur(8px);
-      display: flex; flex-direction: column; gap: 0.65rem;
-      animation: rise 0.75s ease both;
-      min-height: 100%;
-    }
-    .card:nth-child(1) { animation-delay: 0.18s; }
-    .card:nth-child(2) { animation-delay: 0.26s; }
-    .card:nth-child(3) { animation-delay: 0.34s; }
-    .card:nth-child(4) { animation-delay: 0.42s; }
-    .card:nth-child(5) { animation-delay: 0.50s; }
-    .card:nth-child(6) { animation-delay: 0.58s; }
-    .card h2 {
-      margin: 0;
-      font-family: Manrope, sans-serif;
-      font-size: 1.35rem;
-      letter-spacing: -0.03em;
-    }
-    .meta { color: var(--muted); font-size: 0.92rem; line-height: 1.45; margin: 0; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+    .facts div { background: #0d1613; padding: 0.85rem 1rem; }
+    .facts dt { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.04em; }
+    .facts dd { margin: 0.2rem 0 0; font-weight: 600; font-size: 0.98rem; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.4rem 0 0; max-width: 46rem; }
     .tag {
       font-size: 0.75rem;
       color: #cfe7dc;
@@ -147,60 +123,101 @@
       border-radius: 999px;
       padding: 0.2rem 0.55rem;
     }
-    .ai {
-      margin: 0.2rem 0 0;
-      font-size: 0.9rem;
-      color: #d7fff6;
-      border-left: 2px solid var(--accent-2);
-      padding-left: 0.65rem;
-      line-height: 1.4;
+
+    section.block { padding: 2.2rem 0 0; }
+    h2.sec {
+      margin: 0 0 0.35rem;
+      font-family: Manrope, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.15;
     }
-    .shot {
-      margin-top: 0.4rem;
-      border-radius: 12px;
-      overflow: hidden;
+    .sec-sub { margin: 0 0 1.3rem; color: var(--muted); max-width: 42rem; }
+
+    .honest {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem;
+      list-style: none; padding: 0; margin: 0;
+    }
+    .honest li {
+      border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 1rem;
+      background: var(--card); color: var(--muted); font-size: 0.95rem; line-height: 1.5;
+    }
+    .honest li strong { display: block; color: var(--ink); margin-bottom: 0.15rem; font-family: Manrope, sans-serif; letter-spacing: -0.01em; }
+
+    .case {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 1.6rem;
+      background: var(--card);
       border: 1px solid var(--line);
-      aspect-ratio: 16 / 10;
-      background: #000;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 1.1rem;
+      backdrop-filter: blur(8px);
     }
+    .case h3 {
+      margin: 0.5rem 0 0.4rem;
+      font-family: Manrope, sans-serif; font-weight: 800;
+      letter-spacing: -0.035em; font-size: 1.7rem; line-height: 1.1;
+    }
+    .badge {
+      display: inline-block; width: fit-content;
+      font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--accent-2); border: 1px solid rgba(61,214,198,0.4); border-radius: 999px; padding: 0.12rem 0.55rem;
+    }
+    .badge.pet { color: #ffd2ad; border-color: rgba(255,122,24,0.45); }
+    .case dl { margin: 1rem 0 0; display: grid; gap: 0.75rem; }
+    .case dt { font-family: "IBM Plex Mono", monospace; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .case dd { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+    .case dd ul { margin: 0; padding-left: 1.1rem; }
+    .case dd li { margin: 0.15rem 0; }
+    .case-side { display: flex; flex-direction: column; gap: 0.7rem; }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; padding-bottom: 3rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.2rem 1.2rem 1.3rem;
+      backdrop-filter: blur(8px);
+      display: flex; flex-direction: column; gap: 0.65rem;
+      min-height: 100%;
+    }
+    .card h3 { margin: 0; font-family: Manrope, sans-serif; font-size: 1.35rem; letter-spacing: -0.03em; }
+    .meta { color: var(--muted); font-size: 0.92rem; line-height: 1.45; margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+    .ai { margin: 0.2rem 0 0; font-size: 0.9rem; color: #d7fff6; border-left: 2px solid var(--accent-2); padding-left: 0.65rem; line-height: 1.4; }
+    .shot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 10; background: #000; }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .shot-cap { margin: 0; color: var(--muted); font-size: 0.78rem; }
-    .shot-ph {
-      display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 1rem;
-      background: linear-gradient(180deg, #101c17, #0a120f);
-      color: var(--muted); font-size: 0.88rem; line-height: 1.45;
-    }
-    .skills {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin: 1.15rem 0 0;
-      max-width: 46rem;
-    }
-    .skills .tag { color: #cfe7dc; }
     .role { margin: 0; font-size: 0.88rem; color: var(--muted); }
     .links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: auto; padding-top: 0.6rem; font-size: 0.92rem; align-items: center; }
     .links a.shell {
-      color: #1a0d04;
-      background: var(--accent);
-      text-decoration: none;
-      border-radius: 999px;
-      padding: 0.28rem 0.75rem;
-      font-weight: 600;
+      color: #1a0d04; background: var(--accent); text-decoration: none;
+      border-radius: 999px; padding: 0.28rem 0.75rem; font-weight: 600;
     }
     .links a.shell:hover { background: #ff8d3b; color: #1a0d04; }
+    .links .dim { color: var(--muted); }
+
     footer {
       border-top: 1px solid var(--line);
-      padding: 1.4rem 0 2.4rem;
+      padding: 1.6rem 0 2.6rem;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       display: grid;
       gap: 0.55rem;
-      animation: rise 0.7s ease 0.4s both;
     }
     footer strong { color: var(--ink); }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @media (max-width: 860px) {
+      .grid, .honest { grid-template-columns: 1fr; }
+      .case { grid-template-columns: 1fr; padding: 1.2rem; }
+      .facts { grid-template-columns: 1fr; }
+      .hero { padding-top: 2.6rem; }
+      h1 { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
   </style>
 </head>
@@ -208,170 +225,206 @@
   <div class="wrap">
     <header>
       <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
-      <nav>
-        <a href="#projects">Проекты</a>
-        <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
+      <nav aria-label="Разделы">
+        <a href="#cases">Кейсы</a>
+        <a href="#other">Другие проекты</a>
+        <a href="https://vibebase.vercel.app" target="_blank" rel="noopener">VibeHub live</a>
         <a href="https://github.com/paskal635-maker" target="_blank" rel="noopener">GitHub</a>
         <a href="#access">Контакт</a>
       </nav>
     </header>
 
     <section class="hero">
-      <div class="eyebrow">AI-first Fullstack · витрина без исходников</div>
-      <h1>Никита Ажгибесов</h1>
+      <div class="eyebrow"><span>Никита Ажгибесов</span><span class="sep">/</span><span>AI-first Fullstack</span><span class="sep">/</span><span>remote · UTC+5</span></div>
+      <h1>Свои продукты в проде. <em>Cursor</em> вместо выдуманного стажа.</h1>
       <p class="lead">
-        Шесть собственных MVP: каталог, AI-парсер писем, paper-trading с agent-гейтами, автопоиск заказов в Telegram, VPN/zero-trust и локальный P2P-мессенджер.
-        Здесь — что сделано, стек на уровне названий и demo. Код продуктов остаётся private. Коммерческого опыта нет — только свои проекты.
+        <strong>Коммерческого найма нет</strong> — только собственные проекты: pet и prod. Собираю их в Cursor с агентами,
+        а потом вручную проверяю то, что ломается дороже всего: секреты, логи, деньги, доступы. Код private; на витрине — кейсы, стек и честный статус каждого проекта.
       </p>
       <div class="cta">
-        <a class="btn btn-primary" href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Открыть VibeBase demo</a>
-        <a class="btn btn-ghost" href="#access">Как посмотреть исходники</a>
-        <a class="btn btn-ghost" href="tel:+79920078448">Позвонить</a>
+        <a class="btn btn-primary" href="https://t.me/Nickadrenalin" target="_blank" rel="noopener">Написать в Telegram @Nickadrenalin</a>
+        <a class="btn btn-ghost" href="#cases">Смотреть кейсы</a>
+        <a class="btn btn-ghost" href="https://vibebase.vercel.app" target="_blank" rel="noopener">VibeHub live</a>
       </div>
+      <dl class="facts">
+        <div><dt>Ищу</dt><dd>удалённая полная занятость, 40–45 ч/нед</dd></div>
+        <div><dt>Связь</dt><dd>Telegram и письменно, асинхронно</dd></div>
+        <div><dt>Опыт</dt><dd>свои проекты, без найма</dd></div>
+      </dl>
       <div class="skills" aria-label="Стек на уровне названий">
         <span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">Next.js</span>
-        <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span>
-        <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Rust</span>
-        <span class="tag">LangGraph</span><span class="tag">Cursor</span>
+        <span class="tag">React</span><span class="tag">FastAPI</span><span class="tag">aiogram</span>
+        <span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker</span>
+        <span class="tag">GitHub Actions</span><span class="tag">LangGraph</span><span class="tag">Rust</span><span class="tag">Cursor</span>
       </div>
-      <p class="notice">
-        Исходники private; по запросу — Zoom walkthrough, временный invite collaborator или test task.
-        В витрине нет схем БД, промптов, ключей и бизнес-логики.
-      </p>
     </section>
 
-    <section id="projects" class="grid" aria-label="Проекты">
-      <article class="card">
-        <h2>VibeBase</h2>
-        <p class="meta">Каталог vibe/AI-проектов с поиском, фильтрами и production-деплоем.</p>
-        <div class="shot">
-          <img src="./assets/vibebase-live.webp" alt="Скриншот живого каталога VibeBase" width="1440" height="960" />
+    <section class="block" aria-labelledby="honest-h">
+      <h2 class="sec" id="honest-h">Как читать это портфолио</h2>
+      <p class="sec-sub">Короткие правила, чтобы не пришлось угадывать, что здесь правда.</p>
+      <ul class="honest">
+        <li><strong>Без коммерческого найма</strong>Ни работодателей, ни годов стажа я не заявляю. Опыт — это то, что видно в проектах.</li>
+        <li><strong>Pet и prod — разные вещи</strong>У каждого проекта ниже стоит статус: свой prod, живой сайт или pet. Метрик пользователей и точности AI я не выдумываю.</li>
+        <li><strong>Cursor пишет, я принимаю</strong>Агенты ускоряют сборку. Ответственность за секреты, fail-closed и аудит — моя, и это отражено в кейсах.</li>
+        <li><strong>Код private</strong>Вместо исходников — оболочки, скриншоты, walkthrough по запросу и test task.</li>
+      </ul>
+    </section>
+
+    <a id="projects"></a>
+    <section class="block" id="cases" aria-labelledby="cases-h">
+      <h2 class="sec" id="cases-h">Два главных кейса</h2>
+      <p class="sec-sub">Jobfinder — мой рабочий инструмент. VibeBase / VibeHub — публичный сайт и Telegram-бот, на которых видно, как я довожу продукт до живого URL.</p>
+
+      <article class="case" id="jobfinder">
+        <div>
+          <span class="badge">свой prod · private</span>
+          <h3>Jobfinder</h3>
+          <p class="meta">Автопоиск заказов и вакансий → LLM-скоринг → личное сообщение владельцу в Telegram с карточкой и черновиком отклика.</p>
+          <dl>
+            <div><dt>Задача</dt><dd>Не мониторить вручную Telegram-каналы, FL.ru, Kwork и HH: оставить только релевантное под мой стек и бюджет.</dd></div>
+            <div><dt>Что сделал</dt><dd><ul>
+              <li>Collector по расписанию в GitHub Actions: источники изолированы, у каждого свои таймауты.</li>
+              <li>Фильтры по профилю и exclude-словам, затем DeepSeek скорит заказ и черновит отклик.</li>
+              <li>SQLite как реестр дедупликации и локальная NiceGUI-панель: статус, заказы, конфиг, логи.</li>
+            </ul></dd></div>
+            <div><dt>Как проверял</dt><dd><ul>
+              <li>Fail-closed: уведомления только владельцу, DRY_RUN перед боевым запуском, soft-fail без токенов.</li>
+              <li>Провёл аудит собственного кода (декабрь 2026): нашёл токен бота в логах httpx и повторные уведомления по старым заказам; для них подготовлены исправления — redaction и более длинный срок дедупликации. Часть находок осталась в бэклоге, и я их не скрываю.</li>
+            </ul></dd></div>
+            <div><dt>Границы</dt><dd>Отклики отправляю руками, бот чужим людям не пишет. Публичного URL нет, репозиторий private. Клиентов и метрик конверсии нет.</dd></div>
+          </dl>
         </div>
-        <p class="shot-cap">Живой demo · vibehub-topaz.vercel.app</p>
-        <div class="tags">
-          <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
-          <span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Docker</span>
-          <span class="tag">GitHub Actions</span><span class="tag">Vercel</span>
-        </div>
-        <p class="role"><strong>Роль:</strong> fullstack + деплой + UX</p>
-        <p class="ai">AI: продукт про vibe coding; CI/security доведены до кликабельного prod.</p>
-        <div class="links">
-          <a class="shell" href="./shells/vibebase.html">Открыть оболочку</a>
-          <a href="https://vibehub-topaz.vercel.app" target="_blank" rel="noopener">Live demo</a>
-          <a href="./projects/vibebase.html">Карточка</a>
-          <span style="color:var(--muted)">исходники private</span>
+        <div class="case-side">
+          <div class="shot"><img src="./assets/jobfinder-shell.webp" alt="Скриншот оболочки Jobfinder: ops-панель и сообщение владельцу" width="1440" height="960" loading="lazy" /></div>
+          <p class="shot-cap">Оболочка витрины (демо-данные), не живой дашборд</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
+            <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span><span class="tag">Playwright</span>
+          </div>
+          <div class="links">
+            <a class="shell" href="./shells/jobfinder.html">Открыть оболочку</a>
+            <a href="./projects/jobfinder.html">Карточка</a>
+          </div>
         </div>
       </article>
 
-      <article class="card">
-        <h2>Parser MSP</h2>
-        <p class="meta">Письма → AI-структура полей → заказ в МойСклад + SaaS-кабинет.</p>
-        <div class="shot">
-          <img src="./assets/parser-msp-shell.webp" alt="Скриншот оболочки кабинета Parser MSP" width="1440" height="960" />
+      <article class="case" id="vibebase">
+        <div>
+          <span class="badge">свой prod · live</span>
+          <h3>VibeBase / VibeHub</h3>
+          <p class="meta">Репозиторий <code>vibebase</code> начинался как каталог vibe-проектов, а теперь это сайт VibeHub: услуги, прайс, портфолио, FAQ и Telegram-бот для заявок.</p>
+          <dl>
+            <div><dt>Задача</dt><dd>Один публичный адрес, по которому понятно, что я делаю, сколько это стоит и как со мной связаться, плюс бот, который собирает бриф за пару минут.</dd></div>
+            <div><dt>Что сделал</dt><dd><ul>
+              <li>Next.js на Vercel и бот на aiogram 3 на Railway; перестроил существующий проект, а не писал с нуля.</li>
+              <li>Лендинг статичен (STATIC_ONLY): серверные <code>/api/*</code> закрыты, кроме health; кабинет и оплата выключены осознанно.</li>
+              <li>Бот: источники заявок через deep-link, лид-карточки с экранированием полей, статистика только владельцу.</li>
+            </ul></dd></div>
+            <div><dt>Как проверял</dt><dd>Аудит кода и живого сайта: <code>npm audit</code> / <code>pip-audit</code>, сборка с пустым env, проверка мобильной вёрстки. Нашлись обрезанные цены на телефоне, устаревший Next.js и красный prod-монитор. По ним оформлены fix-PR.</dd></div>
+            <div><dt>Границы</dt><dd>Заявок и оплат от клиентов на момент публикации не заявляю. Цены на сайте — ориентиры. Оболочка «каталог» на этой витрине — первая версия продукта, а не нынешний сайт.</dd></div>
+          </dl>
         </div>
-        <p class="shot-cap">Скриншот оболочки витрины · исходники private</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span>
-          <span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">React</span>
-          <span class="tag">Vite</span><span class="tag">Docker</span>
-        </div>
-        <p class="role"><strong>Роль:</strong> fullstack + worker/infra + AI-extract</p>
-        <p class="ai">AI: OpenAI structured extract с кэшем/retry; итерации в Cursor + hardening.</p>
-        <div class="links">
-          <a class="shell" href="./shells/parser-msp.html">Открыть оболочку</a>
-          <a href="./projects/parser-msp.html">Карточка</a>
-          <span style="color:var(--muted)">demo / исходники — по запросу</span>
+        <div class="case-side">
+          <div class="shot"><img src="./assets/vibehub-live.webp" alt="Скриншот живого сайта VibeHub: Python-автоматизация и AI-агенты, MVP за дни" width="1440" height="960" loading="lazy" /></div>
+          <p class="shot-cap">Живой сайт · vibebase.vercel.app</p>
+          <div class="tags">
+            <span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span>
+            <span class="tag">aiogram</span><span class="tag">Vercel</span><span class="tag">Railway</span><span class="tag">GitHub Actions</span>
+          </div>
+          <div class="links">
+            <a class="shell" href="https://vibebase.vercel.app" target="_blank" rel="noopener">Открыть сайт</a>
+            <a href="./projects/vibebase.html">Карточка</a>
+            <a href="./shells/vibebase.html">Каталог v1 (оболочка)</a>
+          </div>
         </div>
       </article>
+    </section>
 
-      <article class="card">
-        <h2>TradeSystem</h2>
-        <p class="meta">Paper trading, multi-agent research и operator UI; LIVE off by default.</p>
-        <div class="shot">
-          <img src="./assets/trade-system-shell.webp" alt="Скриншот оболочки operator glass TradeSystem" width="1440" height="960" />
-        </div>
-        <p class="shot-cap">Скриншот paper-оболочки · LIVE выключен</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
-          <span class="tag">React</span><span class="tag">Vite</span><span class="tag">pytest</span>
-          <span class="tag">GitHub Actions</span>
-        </div>
-        <p class="role"><strong>Роль:</strong> fullstack Python + UI + safety gates</p>
-        <p class="ai">AI: LLM только advisory; исполнение — за гейтами и human veto.</p>
-        <div class="links">
-          <a class="shell" href="./shells/trade-system.html">Открыть оболочку</a>
-          <a href="./projects/trade-system.html">Карточка</a>
-          <span style="color:var(--muted)">paper demo / исходники — по запросу</span>
-        </div>
-      </article>
+    <section class="block" id="other" aria-labelledby="other-h">
+      <h2 class="sec" id="other-h">Другие проекты</h2>
+      <p class="sec-sub">Все — pet, без коммерческих пользователей. Показываю как инженерную практику, а не как бизнес.</p>
+      <div class="grid">
+        <article class="card">
+          <span class="badge pet">pet · MVP</span>
+          <h3>Parser MSP</h3>
+          <p class="meta">Письма → AI-структура полей → заказ в МойСклад + SaaS-кабинет.</p>
+          <div class="shot"><img src="./assets/parser-msp-shell.webp" alt="Скриншот оболочки кабинета Parser MSP" width="1440" height="960" loading="lazy" /></div>
+          <p class="shot-cap">Скриншот оболочки витрины · исходники private</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span>
+            <span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">React</span><span class="tag">Docker</span>
+          </div>
+          <p class="role"><strong>Роль:</strong> fullstack + worker/infra + AI-extract</p>
+          <p class="ai">OpenAI structured extract с кэшем и retry; метрик точности не заявляю.</p>
+          <div class="links">
+            <a class="shell" href="./shells/parser-msp.html">Открыть оболочку</a>
+            <a href="./projects/parser-msp.html">Карточка</a>
+            <span class="dim">demo по запросу</span>
+          </div>
+        </article>
 
-      <article class="card">
-        <h2>Jobfinder</h2>
-        <p class="meta">Telegram-заказы → LLM-фильтр → личное DM с карточкой и черновиком отклика.</p>
-        <div class="shot">
-          <img src="./assets/jobfinder-shell.webp" alt="Скриншот оболочки Jobfinder: ops-панель и DM владельца" width="1440" height="960" />
-        </div>
-        <p class="shot-cap">Скриншот оболочки витрины · нет публичного URL</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Telegram Bot API</span><span class="tag">DeepSeek</span>
-          <span class="tag">NiceGUI</span><span class="tag">SQLite</span><span class="tag">GitHub Actions</span>
-          <span class="tag">Playwright</span>
-        </div>
-        <p class="role"><strong>Роль:</strong> Python automation + AI-filter + NiceGUI ops</p>
-        <p class="ai">AI: DeepSeek скорит заказы и черновит отклик; DM только владельцу (fail-closed).</p>
-        <div class="links">
-          <a class="shell" href="./shells/jobfinder.html">Открыть оболочку</a>
-          <a href="./projects/jobfinder.html">Карточка</a>
-          <span style="color:var(--muted)">нет публичного URL · исходники private</span>
-        </div>
-      </article>
+        <article class="card">
+          <span class="badge pet">pet · paper only</span>
+          <h3>TradeSystem</h3>
+          <p class="meta">Paper trading, multi-agent research и operator UI; LIVE выключен по умолчанию.</p>
+          <div class="shot"><img src="./assets/trade-system-shell.webp" alt="Скриншот оболочки operator glass TradeSystem" width="1440" height="960" loading="lazy" /></div>
+          <p class="shot-cap">Скриншот paper-оболочки · LIVE выключен</p>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">LangGraph</span>
+            <span class="tag">React</span><span class="tag">pytest</span><span class="tag">GitHub Actions</span>
+          </div>
+          <p class="role"><strong>Роль:</strong> fullstack Python + UI + safety gates</p>
+          <p class="ai">LLM только advisory; исполнение — за гейтами и human veto.</p>
+          <div class="links">
+            <a class="shell" href="./shells/trade-system.html">Открыть оболочку</a>
+            <a href="./projects/trade-system.html">Карточка</a>
+            <span class="dim">реальных денег нет</span>
+          </div>
+        </article>
 
-      <article class="card">
-        <h2>Aether VPN</h2>
-        <p class="meta">Собственный VPN / zero-trust: daemon, desktop GUI и web UI.</p>
-        <div class="shot">
-          <img src="./assets/aether-vpn-shell.webp" alt="Скриншот HUD-оболочки Aether VPN" width="1440" height="960" />
-        </div>
-        <p class="shot-cap">Скриншот локального HUD · не живой VPN</p>
-        <div class="tags">
-          <span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span>
-          <span class="tag">Docker</span><span class="tag">Prometheus</span><span class="tag">Grafana</span>
-          <span class="tag">WireGuard</span>
-        </div>
-        <p class="role"><strong>Роль:</strong> systems / security + desktop/web UI + Docker</p>
-        <p class="ai">AI: системный pet-проект; security-границы проверяются, коммерческий VPN-сервис не заявляется.</p>
-        <div class="links">
-          <a class="shell" href="./shells/aether-vpn.html">Открыть оболочку</a>
-          <a href="./projects/aether-vpn.html">Карточка</a>
-          <span style="color:var(--muted)">нет публичного URL · исходники private</span>
-        </div>
-      </article>
+        <article class="card">
+          <span class="badge pet">pet · systems</span>
+          <h3>Aether VPN</h3>
+          <p class="meta">Собственный VPN / zero-trust: daemon, desktop GUI и web UI.</p>
+          <div class="shot"><img src="./assets/aether-vpn-shell.webp" alt="Скриншот HUD-оболочки Aether VPN" width="1440" height="960" loading="lazy" /></div>
+          <p class="shot-cap">Скриншот локального HUD · не живой VPN</p>
+          <div class="tags">
+            <span class="tag">Rust</span><span class="tag">Tauri</span><span class="tag">React</span>
+            <span class="tag">Docker</span><span class="tag">Prometheus</span><span class="tag">WireGuard</span>
+          </div>
+          <p class="role"><strong>Роль:</strong> systems / security + desktop/web UI + Docker</p>
+          <p class="ai">Системный pet-проект; коммерческий VPN-сервис не заявляется.</p>
+          <div class="links">
+            <a class="shell" href="./shells/aether-vpn.html">Открыть оболочку</a>
+            <a href="./projects/aether-vpn.html">Карточка</a>
+            <span class="dim">нет публичного URL</span>
+          </div>
+        </article>
 
-      <article class="card">
-        <h2>Meshatter</h2>
-        <p class="meta">Локальный P2P-мессенджер: клиентский UI и Docker relay.</p>
-        <div class="shot">
-          <img src="./assets/meshatter-shell.webp" alt="Скриншот mesh-оболочки Meshatter" width="1440" height="960" />
-        </div>
-        <p class="shot-cap">Скриншот оболочки витрины · публичный хост не подтверждён</p>
-        <div class="tags">
-          <span class="tag">libp2p</span><span class="tag">Vite</span><span class="tag">React</span>
-          <span class="tag">Docker</span>
-        </div>
-        <p class="role"><strong>Роль:</strong> frontend + relay + деплой-скрипты</p>
-        <p class="ai">AI: нишевый сетевой pet-проект; на витрине только стек и честный статус доступа.</p>
-        <div class="links">
-          <a class="shell" href="./shells/meshatter.html">Открыть оболочку</a>
-          <a href="./projects/meshatter.html">Карточка</a>
-          <span style="color:var(--muted)">demo не подтверждён · исходники private</span>
-        </div>
-      </article>
+        <article class="card">
+          <span class="badge pet">pet · network</span>
+          <h3>Meshatter</h3>
+          <p class="meta">Локальный P2P-мессенджер: клиентский UI и Docker relay.</p>
+          <div class="shot"><img src="./assets/meshatter-shell.webp" alt="Скриншот mesh-оболочки Meshatter" width="1440" height="960" loading="lazy" /></div>
+          <p class="shot-cap">Скриншот оболочки витрины · публичный хост не подтверждён</p>
+          <div class="tags">
+            <span class="tag">libp2p</span><span class="tag">Vite</span><span class="tag">React</span><span class="tag">Docker</span>
+          </div>
+          <p class="role"><strong>Роль:</strong> frontend + relay + деплой-скрипты</p>
+          <p class="ai">Нишевый сетевой pet-проект; на витрине только стек и честный статус доступа.</p>
+          <div class="links">
+            <a class="shell" href="./shells/meshatter.html">Открыть оболочку</a>
+            <a href="./projects/meshatter.html">Карточка</a>
+            <span class="dim">demo не подтверждён</span>
+          </div>
+        </article>
+      </div>
     </section>
 
     <footer id="access">
-      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · <a href="tel:+79920078448">+79920078448</a> · <a href="https://github.com/paskal635-maker">github.com/paskal635-maker</a></div>
-      <div><strong>Глубже:</strong> 1) эта витрина → 2) live demo VibeBase → 3) Zoom walkthrough → 4) invite collaborator (read) → 5) test task компании.</div>
-      <div><strong>Скрыто намеренно:</strong> код, схемы БД, промпты, секреты, детальная архитектура trading-системы.</div>
+      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · Telegram <a href="https://t.me/Nickadrenalin" target="_blank" rel="noopener">@Nickadrenalin</a> · <a href="https://github.com/paskal635-maker" target="_blank" rel="noopener">github.com/paskal635-maker</a></div>
+      <div><strong>Глубже:</strong> 1) эта витрина → 2) живой сайт VibeHub → 3) Zoom walkthrough → 4) invite collaborator (read) → 5) test task компании.</div>
+      <div><strong>Скрыто намеренно:</strong> код, схемы БД, промпты, секреты, чаты и логи Jobfinder, детальная архитектура trading-системы.</div>
     </footer>
   </div>
 </body>
