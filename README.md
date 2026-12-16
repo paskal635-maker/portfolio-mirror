@@ -93,6 +93,8 @@ HTML-карточки для клика с лендинга: [`projects/vibebase
 
 Рабочие оболочки (локальный кликабельный демо-UI, не прод и не исходники): [`shells/vibebase.html`](./shells/vibebase.html), [`shells/parser-msp.html`](./shells/parser-msp.html), [`shells/trade-system.html`](./shells/trade-system.html), [`shells/jobfinder.html`](./shells/jobfinder.html), [`shells/aether-vpn.html`](./shells/aether-vpn.html), [`shells/meshatter.html`](./shells/meshatter.html). С лендинга — кнопка «Открыть оболочку». На карточках стоят реальные скриншоты: живой каталог VibeBase и кадры оболочек остальных проектов.
 
+Демо-приложения: [`demos/pulseboard`](./demos/pulseboard/) — PulseBoard, тёмная демо-доска заказов на вымышленных данных (Vite, деплой на Vercel с root dir `demos/pulseboard`).
+
 Пустые репозитории `tax-optimizer-frontend` / `tax-optimizer-backend` на витрину не выносим: кода нет.
 
 Витрина для отклика: Fullstack (AI-first) и похожие роли.
