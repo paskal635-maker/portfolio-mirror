@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BriefForge — демо: из идеи в ТЗ-лист и вилку цены</title>
+  <meta name="description" content="Демо-воронка: выберите тип задачи, опишите её двумя строками — получите структурированный бриф, грейд S/M/L/XL и ориентир по цене. Работает в браузере, без бэкенда.">
+  <meta name="theme-color" content="#12100e">
+  <meta property="og:title" content="BriefForge — демо">
+  <meta property="og:description" content="Идея → ТЗ-лист → вилка цены. Клиентское демо, не оферта.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312100e'/%3E%3Cpath d='M7 24V8h10a5 5 0 0 1 2.6 9.3A5 5 0 0 1 17 24z' fill='%23ff4d1c'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/unbounded-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#forge">К конструктору</a>
+
+  <div class="demo-strip" role="note">
+    <span class="demo-strip__tag">ДЕМО</span>
+    <span>Клиентская эвристика в браузере. Ничего не отправляется на сервер. Цена — ориентир, не оферта.</span>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#top" aria-label="BriefForge — в начало">
+      <span class="brand__mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 25V7h11a5.2 5.2 0 0 1 2.7 9.7A5.2 5.2 0 0 1 18 25z"/></svg></span>
+      <span class="brand__word">Brief<b>Forge</b></span>
+    </a>
+    <nav class="top__nav" aria-label="Разделы">
+      <a href="#bands">Ставки</a>
+      <a href="#forge">Конструктор</a>
+      <a href="#honest">Честно о демо</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener">Telegram ↗</a>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span> Мини-воронка · демо-приложение</p>
+      <h1 class="hero__title">
+        <span class="hero__line">Бросьте идею.</span>
+        <span class="hero__line">Получите</span>
+        <span class="hero__line"><mark>ТЗ&#8209;лист</mark> и цену.</span>
+      </h1>
+
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="lead">Выберите тип задачи, напишите пару строк — и за секунду увидите структурированный бриф, грейд <b>S / M / L / XL</b> и вилку стоимости по реальным ставкам VibeHub.</p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#forge">Собрать бриф <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener">Сразу в Telegram <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="facts">
+            <div><dt>Ставка</dt><dd>2&#8239;500&#8239;₽/ч</dd></div>
+            <div><dt>Типов задач</dt><dd>6</dd></div>
+            <div><dt>Бэкенд</dt><dd>нет</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero__sheet" aria-hidden="true">
+          <div class="mini">
+            <div class="mini__head"><span>ТЗ-ЛИСТ № BF-0417</span><span class="stamp">ДЕМО</span></div>
+            <div class="mini__title">Бот записи в барбершоп</div>
+            <div class="mini__row"><span class="mini__grade">M</span><span class="mini__price">33&#8239;000 – 50&#8239;000&#8239;₽</span></div>
+            <div class="mini__bars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mini__bars mini__bars--short"><i></i><i></i><i></i></div>
+          </div>
+          <div class="mini mini--back"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEAT SCALE -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>S · малый · 2–5 дней</span><span>M · средний · 1–2 недели</span><span>L · крупный · 2–4 недели</span><span>XL · MVP по этапам · 4–8 недель</span>
+        <span>S · малый · 2–5 дней</span><span>M · средний · 1–2 недели</span><span>L · крупный · 2–4 недели</span><span>XL · MVP по этапам · 4–8 недель</span>
+      </div>
+    </div>
+
+    <!-- BANDS -->
+    <section class="bands" id="bands">
+      <div class="sec-head">
+        <p class="eyebrow">01 · Ставки VibeHub</p>
+        <h2>От чего считаем</h2>
+        <p class="sec-head__sub">Нижняя граница вилки — «от» ниже. Дальше её двигает грейд: чем шире объём в описании, тем выше коэффициент.</p>
+      </div>
+      <ol class="band-list">
+        <li><span class="band-list__n">01</span><span class="band-list__name">Бот</span><span class="band-list__what">Telegram-боты, сценарии, оплата, админка</span><span class="band-list__price"><small>от</small> 25&#8239;000&#8239;₽</span></li>
+        <li><span class="band-list__n">02</span><span class="band-list__name">Парсер</span><span class="band-list__what">Сбор и нормализация данных, выгрузки</span><span class="band-list__price"><small>от</small> 15&#8239;000&#8239;₽</span></li>
+        <li><span class="band-list__n">03</span><span class="band-list__name">API</span><span class="band-list__what">Бэкенд-сервисы, интеграции, документация</span><span class="band-list__price"><small>от</small> 20&#8239;000&#8239;₽</span></li>
+        <li><span class="band-list__n">04</span><span class="band-list__name">Actions</span><span class="band-list__what">GitHub Actions, CI/CD, автоматизация</span><span class="band-list__price"><small>от</small> 12&#8239;000&#8239;₽</span></li>
+        <li><span class="band-list__n">05</span><span class="band-list__name">Панель</span><span class="band-list__what">Дашборды и админ-панели с ролями</span><span class="band-list__price"><small>от</small> 30&#8239;000&#8239;₽</span></li>
+        <li><span class="band-list__n">06</span><span class="band-list__name">Агент MVP</span><span class="band-list__what">AI-агенты с инструментами и контролем</span><span class="band-list__price"><small>от</small> 60&#8239;000&#8239;₽</span></li>
+        <li class="band-list__hour"><span class="band-list__n">∞</span><span class="band-list__name">Почасовая</span><span class="band-list__what">Доработки, поддержка, нетиповые задачи</span><span class="band-list__price">2&#8239;500&#8239;₽<small>/ч</small></span></li>
+      </ol>
+    </section>
+
+    <!-- FORGE -->
+    <section class="forge" id="forge" aria-labelledby="forge-title">
+      <div class="forge__inner">
+        <div class="sec-head sec-head--dark">
+          <p class="eyebrow">02 · Конструктор</p>
+          <h2 id="forge-title">Кузница брифов</h2>
+          <p class="sec-head__sub">Три шага, без регистрации. Лист обновляется, пока вы печатаете.</p>
+        </div>
+
+        <div class="forge__grid">
+          <form class="panel" id="form" novalidate autocomplete="off">
+            <fieldset class="step">
+              <legend><span class="step__n">01</span> Тип задачи</legend>
+              <div class="types" id="types" role="radiogroup" aria-label="Тип задачи"></div>
+            </fieldset>
+
+            <div class="step">
+              <label for="desc" class="step__label"><span class="step__n">02</span> Опишите задачу</label>
+              <textarea id="desc" name="desc" rows="6" maxlength="700" placeholder="Что должно получиться, для кого, какие системы подключить…" aria-describedby="desc-hint desc-count"></textarea>
+              <div class="hint-row">
+                <p id="desc-hint" class="hint">Пара предложений достаточно. Чем конкретнее — тем точнее грейд.</p>
+                <span id="desc-count" class="count">0 / 700</span>
+              </div>
+              <button type="button" class="link" id="sample">Подставить пример для выбранного типа</button>
+              <p class="error" id="error" role="alert" hidden></p>
+            </div>
+
+            <div class="step">
+              <span class="step__label"><span class="step__n">03</span> Бриф</span>
+              <button class="btn btn--primary btn--block" type="submit" id="go">Собрать бриф</button>
+            </div>
+          </form>
+
+          <div class="out" aria-live="polite" id="out">
+            <div class="sheet sheet--empty" id="sheet">
+              <div class="empty">
+                <span class="empty__glyph" aria-hidden="true">?</span>
+                <p class="empty__title">Здесь появится ТЗ-лист</p>
+                <p class="empty__text">Выберите тип, опишите задачу и нажмите «Собрать бриф».</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HONEST -->
+    <section class="honest" id="honest">
+      <div class="sec-head">
+        <p class="eyebrow">03 · Честно о демо</p>
+        <h2>Что это на самом деле</h2>
+      </div>
+      <div class="honest__grid">
+        <article>
+          <h3>Демо, не сервис</h3>
+          <p>Страница статическая: нет бэкенда, нет аналитики, нет базы. Текст, который вы вводите, остаётся в вашем браузере и никуда не уходит.</p>
+        </article>
+        <article>
+          <h3>Расчёт — правила, не нейросеть</h3>
+          <p>Грейд складывается из длины описания и найденных ключевых тем (платежи, роли, интеграции, LLM и т. п.). Он задаёт коэффициент к ставке «от». Это ориентир для разговора; финальную цену даёт разбор задачи.</p>
+        </article>
+        <article>
+          <h3>Собрано с Cursor</h3>
+          <p>Интерфейс и логику написал ИИ-агент в Cursor; расчёт покрыт юнит-тестами, а страница прогнана в браузере. Это демонстрация моего подхода к vibe-разработке, а не готовый продукт.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="final">
+      <p class="eyebrow eyebrow--light">04 · Дальше</p>
+      <h2>Бриф готов? Обсудим задачу вживую.</h2>
+      <p>Напишите в Telegram — пришлите бриф из конструктора или просто опишите идею своими словами.</p>
+      <a class="btn btn--primary btn--xl" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener">Открыть Telegram-бота <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span class="brand__word">Brief<b>Forge</b> <em>demo</em></span>
+    <span>Демо-приложение из <a href="https://github.com/paskal635-maker/portfolio-mirror" target="_blank" rel="noopener">портфолио-витрины</a>. Не оферта; цены — ориентир.</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

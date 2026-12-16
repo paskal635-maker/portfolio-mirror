@@ -1,0 +1,12 @@
+{
+  "name": "briefforge-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BriefForge: client-side demo funnel (task type -> brief -> price band). No backend.",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes serve . -l 4173",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT"
+}
