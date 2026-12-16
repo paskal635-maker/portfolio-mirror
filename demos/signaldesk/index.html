@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalDesk — демо-стол алертов</title>
+  <meta name="description" content="SignalDesk: демо интерфейса для разбора Telegram-алертов. Вымышленные данные, без бэкенда.">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0d10">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="demo-strip" role="note">
+    <span class="demo-tag">DEMO</span>
+    <span>Учебная демонстрация интерфейса: все алерты вымышлены, к Telegram ничего не подключено. Собрано с помощью AI-агента Cursor; автор проверяет и дорабатывает результат.</span>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><rect x="4" y="19" width="5" height="9" rx="1.2"/><rect x="11.5" y="13" width="5" height="15" rx="1.2"/><rect x="19" y="7" width="5" height="21" rx="1.2"/></g><rect x="26.5" y="3" width="3" height="25" rx="1.2" fill="#2a323c"/></svg>
+      <div>
+        <h1>SignalDesk</h1>
+        <p>стол алертов</p>
+      </div>
+    </div>
+    <div class="search">
+      <label class="sr-only" for="q">Поиск по алертам</label>
+      <input id="q" type="search" placeholder="Поиск по алертам, тегам, каналам" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" id="helpBtn" type="button" aria-haspopup="dialog"><kbd>?</kbd> Клавиши</button>
+      <a class="cta" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener noreferrer">Открыть бота<span class="long"> в Telegram</span> <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Сводка за 14 дней"></section>
+
+  <main class="desk">
+    <aside class="rail" aria-label="Фильтры">
+      <div class="rail-block">
+        <h2>Статус</h2>
+        <div id="statusFilters" class="filters"></div>
+      </div>
+      <div class="rail-block">
+        <h2>Каналы</h2>
+        <div id="channelFilters" class="filters"></div>
+      </div>
+      <div class="ruler" aria-hidden="true"></div>
+      <button class="ghost small" id="resetBtn" type="button">Сбросить демо-данные</button>
+    </aside>
+
+    <section class="feed-wrap" aria-label="Лента алертов">
+      <div class="feed-head">
+        <span id="feedCount">—</span>
+        <span class="hint"><kbd>j</kbd><kbd>k</kbd> навигация · <kbd>1</kbd>–<kbd>4</kbd> статус</span>
+      </div>
+      <ol id="feed" class="feed" tabindex="-1"></ol>
+    </section>
+
+    <aside class="detail" id="detail" aria-label="Детали алерта" aria-live="polite"></aside>
+  </main>
+
+  <footer class="foot">
+    SignalDesk — демо-интерфейс из портфолио. Данные вымышлены, статусы и заметки хранятся только в вашем браузере (localStorage). Это не рабочий продукт и не сервис мониторинга.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <div class="overlay" id="help" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">Горячие клавиши</h2>
+      <dl>
+        <dt><kbd>j</kbd> <kbd>↓</kbd></dt><dd>следующий алерт</dd>
+        <dt><kbd>k</kbd> <kbd>↑</kbd></dt><dd>предыдущий алерт</dd>
+        <dt><kbd>Enter</kbd></dt><dd>открыть детали (на узком экране)</dd>
+        <dt><kbd>1</kbd></dt><dd>новый</dd>
+        <dt><kbd>2</kbd></dt><dd>в плане</dd>
+        <dt><kbd>3</kbd></dt><dd>отложен</dd>
+        <dt><kbd>4</kbd></dt><dd>готово</dd>
+        <dt><kbd>z</kbd></dt><dd>отменить последнее действие</dd>
+        <dt><kbd>f</kbd></dt><dd>переключить фильтр статуса</dd>
+        <dt><kbd>/</kbd></dt><dd>поиск</dd>
+        <dt><kbd>Esc</kbd></dt><dd>закрыть панель / очистить поиск</dd>
+        <dt><kbd>?</kbd></dt><dd>эта подсказка</dd>
+      </dl>
+      <button class="cta small" id="helpClose" type="button">Понятно</button>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
