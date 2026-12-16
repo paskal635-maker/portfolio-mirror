@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PulseBoard — демо-доска заказов (демо-данные)</title>
+  <meta name="description" content="Демо-интерфейс PulseBoard: живая доска заказов и лидов с вымышленными данными. Собрано с Cursor." />
+  <meta name="theme-color" content="#161d27" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161d27'/%3E%3Cpath d='M3 17h7l3-9 5 17 3-8h8' fill='none' stroke='%23ff6b57' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <div class="demo-bar" role="note">
+    <span class="demo-bar__tag">Демо</span>
+    <span>Демо-данные: все заказы вымышлены, это не реальные лиды и не коммерческий сервис.</span>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="./" aria-label="PulseBoard">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 17h7l3-10 5 18 3-8h10" />
+      </svg>
+      <span class="brand__name">Pulse<b>Board</b></span>
+    </a>
+    <div class="top__right">
+      <span class="live" id="live-state"><i></i><span id="live-label">эфир · демо</span></span>
+      <a class="cta cta--sm" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener noreferrer">Оценить задачу</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Демо / демо-данные</p>
+      <h1>Заказы приходят.<br /><span>Видно, какие стоят&nbsp;времени.</span></h1>
+      <p class="lede">
+        Прототип доски лидов: карточки в стиле бирж фриланса, грейд задачи от S до XL,
+        статусы и фильтры. Всё на вымышленных данных — это витрина интерфейса, собранная с Cursor.
+      </p>
+      <div class="hero__row">
+        <a class="cta" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener noreferrer">
+          Оценить задачу <span aria-hidden="true">→</span>
+        </a>
+        <span class="hero__note">Откроется Telegram-бот VibeBase</span>
+      </div>
+      <svg class="ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ecg__base" d="M0 40h330l14-4 10 4h40l16-30 20 62 18-44 12 12h220l14-4 10 4h40l16-30 20 62 18-44 12 12h420" />
+        <path class="ecg__beam" d="M0 40h330l14-4 10 4h40l16-30 20 62 18-44 12 12h220l14-4 10 4h40l16-30 20 62 18-44 12 12h420" />
+      </svg>
+    </section>
+
+    <section class="stats" aria-label="Сводка по демо-данным" id="stats"></section>
+
+    <section class="controls" aria-label="Фильтры">
+      <div class="group">
+        <span class="group__label">Источник</span>
+        <div class="seg" id="f-source" role="group" aria-label="Источник"></div>
+      </div>
+      <div class="group">
+        <span class="group__label">Грейд</span>
+        <div class="seg" id="f-grade" role="group" aria-label="Грейд"></div>
+      </div>
+      <div class="group">
+        <span class="group__label">Статус</span>
+        <div class="seg seg--chips" id="f-status" role="group" aria-label="Статус"></div>
+      </div>
+      <button class="ghost" id="toggle-live" type="button" aria-pressed="false">Пауза ленты</button>
+    </section>
+
+    <p class="count" id="count" aria-live="polite"></p>
+    <section class="board" id="board" aria-label="Доска заказов (демо-данные)"></section>
+
+    <section class="legend">
+      <h2>Что значит грейд</h2>
+      <dl>
+        <div><dt class="g g--S">S</dt><dd>до 1 дня работы</dd></div>
+        <div><dt class="g g--M">M</dt><dd>2–3 дня</dd></div>
+        <div><dt class="g g--L">L</dt><dd>около недели</dd></div>
+        <div><dt class="g g--XL">XL</dt><dd>2 недели и больше</dd></div>
+      </dl>
+      <p>Шкала условная и нужна только для демо-интерфейса.</p>
+    </section>
+
+    <section class="closing">
+      <h2>Есть своя задача?</h2>
+      <p>Опишите её в боте — это точка входа в VibeBase, а не обещание сроков или цены.</p>
+      <a class="cta" href="https://t.me/VibeBase_bbbot?start=site_hero" target="_blank" rel="noopener noreferrer">
+        Оценить задачу <span aria-hidden="true">→</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>
+      <strong>Демо / демо-данные.</strong> PulseBoard — учебный интерфейс, собранный с помощью Cursor.
+      Имена, бюджеты и тексты заказов выдуманы; совпадения случайны.
+      Названия площадок (FL.ru, Kwork, HH) использованы только как подписи стиля карточек —
+      проект с ними не связан и не является их клиентом или партнёром.
+    </p>
+  </footer>
+</body>
+</html>
