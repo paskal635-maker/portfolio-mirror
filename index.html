@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Никита Ажгибесов — AI-first Fullstack · Portfolio Mirror</title>
+  <title>Nickadrenalin — AI-first Fullstack · Portfolio Mirror</title>
   <meta name="description" content="Свои продукты в проде и pet-проекты, собранные с Cursor: Jobfinder, VibeBase / VibeHub, Parser MSP, TradeSystem, Aether VPN, Meshatter. Без коммерческого найма и выдуманного стажа." />
   <meta name="theme-color" content="#0b1210" />
-  <meta property="og:title" content="Никита Ажгибесов — AI-first Fullstack" />
+  <meta property="og:title" content="Nickadrenalin — AI-first Fullstack" />
   <meta property="og:description" content="Свои продукты в проде, Cursor + ручное ревью. Контакт: @Nickadrenalin." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,16 +70,26 @@
     }
     .eyebrow .sep { color: var(--muted); }
     h1 {
-      margin: 1rem 0 1.1rem;
+      margin: 1rem 0 0.6rem;
       font-family: Manrope, sans-serif;
       font-weight: 800;
       letter-spacing: -0.045em;
-      font-size: clamp(2.25rem, 5.6vw, 4rem);
-      line-height: 1.04;
-      max-width: 19ch;
+      font-size: clamp(2.6rem, 7vw, 5rem);
+      line-height: 1.02;
+      max-width: none;
       text-wrap: balance;
     }
-    h1 em { font-style: normal; color: var(--accent); }
+    .tagline {
+      margin: 0 0 1.1rem;
+      font-family: Manrope, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-size: clamp(1.4rem, 3.2vw, 2.1rem);
+      line-height: 1.2;
+      max-width: 26ch;
+      text-wrap: balance;
+    }
+    .tagline em { font-style: normal; color: var(--accent); }
     .lead {
       margin: 0;
       max-width: 40rem;
@@ -214,7 +224,6 @@
       .case { grid-template-columns: 1fr; padding: 1.2rem; }
       .facts { grid-template-columns: 1fr; }
       .hero { padding-top: 2.6rem; }
-      h1 { max-width: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -224,7 +233,7 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="brand">Паскаль <span>Ель</span> · Portfolio Mirror</div>
+      <div class="brand">Nick<span>adrenalin</span> · Portfolio Mirror</div>
       <nav aria-label="Разделы">
         <a href="#cases">Кейсы</a>
         <a href="#other">Другие проекты</a>
@@ -235,8 +244,9 @@
     </header>
 
     <section class="hero">
-      <div class="eyebrow"><span>Никита Ажгибесов</span><span class="sep">/</span><span>AI-first Fullstack</span><span class="sep">/</span><span>remote · UTC+5</span></div>
-      <h1>Свои продукты в проде. <em>Cursor</em> вместо выдуманного стажа.</h1>
+      <div class="eyebrow"><span>Nickadrenalin</span><span class="sep">/</span><span>AI-first Fullstack</span><span class="sep">/</span><span>remote · UTC+5</span></div>
+      <h1>Никита Ажгибесов</h1>
+      <p class="tagline">Свои продукты в проде. <em>Cursor</em> вместо выдуманного стажа.</p>
       <p class="lead">
         <strong>Коммерческого найма нет</strong> — только собственные проекты: pet и prod. Собираю их в Cursor с агентами,
         а потом вручную проверяю то, что ломается дороже всего: секреты, логи, деньги, доступы. Код private; на витрине — кейсы, стек и честный статус каждого проекта.
@@ -422,7 +432,7 @@
     </section>
 
     <footer id="access">
-      <div><strong>Контакт:</strong> Ажгибесов Никита Игоревич · Telegram <a href="https://t.me/Nickadrenalin" target="_blank" rel="noopener">@Nickadrenalin</a> · <a href="https://github.com/paskal635-maker" target="_blank" rel="noopener">github.com/paskal635-maker</a></div>
+      <div><strong>Контакт:</strong> Nickadrenalin · Telegram <a href="https://t.me/Nickadrenalin" target="_blank" rel="noopener">@Nickadrenalin</a> · <a href="https://github.com/paskal635-maker" target="_blank" rel="noopener">github.com/paskal635-maker</a></div>
       <div><strong>Глубже:</strong> 1) эта витрина → 2) живой сайт VibeHub → 3) Zoom walkthrough → 4) invite collaborator (read) → 5) test task компании.</div>
       <div><strong>Скрыто намеренно:</strong> код, схемы БД, промпты, секреты, чаты и логи Jobfinder, детальная архитектура trading-системы.</div>
     </footer>

@@ -1,4 +1,4 @@
-# Никита Ажгибесов — AI-first Fullstack / Vibe Coder
+# Nickadrenalin — AI-first Fullstack / Vibe Coder
 
 Публичная **витрина проектов** (не исходники).
 
@@ -8,7 +8,7 @@
 
 | | |
 |--|--|
-| **ФИО** | Ажгибесов Никита Игоревич |
+| **Ник** | Nickadrenalin |
 | **GitHub** | [paskal635-maker](https://github.com/paskal635-maker) |
 | **Telegram** | [@Nickadrenalin](https://t.me/Nickadrenalin) |
 | **Live** | [VibeBase / VibeHub → vibebase.vercel.app](https://vibebase.vercel.app) |
