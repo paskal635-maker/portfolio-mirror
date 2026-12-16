@@ -1,15 +1,17 @@
-# Никита Ажгибесов — AI-first Fullstack / Vibe Coder
+# Nickadrenalin — AI-first Fullstack / Vibe Coder
 
 Публичная **витрина проектов** (не исходники).
+
+> **Честно про опыт:** коммерческого найма нет. Все проекты — собственные (pet и prod), собраны в Cursor с ручной проверкой секретов, доступов и логов. Метрики пользователей и точности AI не заявляются. Ищу удалённую полную занятость; связь — Telegram.
 
 Собираю MVP end-to-end (бэк + фронт + деплой) с Cursor и LLM, с обязательной проверкой сгенерированного кода: fail-closed на деньгах/LIVE, тесты, security review.
 
 | | |
 |--|--|
-| **ФИО** | Ажгибесов Никита Игоревич |
+| **Ник** | Nickadrenalin |
 | **GitHub** | [paskal635-maker](https://github.com/paskal635-maker) |
-| **Телефон** | [+79920078448](tel:+79920078448) |
-| **Live demo** | [VibeBase → vibehub-topaz.vercel.app](https://vibehub-topaz.vercel.app) |
+| **Telegram** | [@Nickadrenalin](https://t.me/Nickadrenalin) |
+| **Live** | [VibeBase / VibeHub → vibebase.vercel.app](https://vibebase.vercel.app) |
 
 > **Исходники private.** По запросу рекрутера/компании: Zoom walkthrough, временный invite collaborator, или test task. Этот репозиторий намеренно **без** бизнес-логики, схем БД, промптов и секретов.
 
@@ -19,7 +21,7 @@
 
 | Проект | Что это | Live | Стек (названия) |
 |--------|---------|------|-----------------|
-| [**VibeBase**](./projects/vibebase.md) | Каталог vibe/AI-проектов | [Demo](https://vibehub-topaz.vercel.app) | Next.js, React, TypeScript, Prisma, PostgreSQL, Docker, GitHub Actions, Vercel |
+| [**VibeBase / VibeHub**](./projects/vibebase.md) | Сайт услуг VibeHub + Telegram-бот заявок (начинался как каталог) | [Сайт](https://vibebase.vercel.app) | Next.js, React, TypeScript, Prisma, PostgreSQL, Docker, GitHub Actions, Vercel |
 | [**Parser MSP**](./projects/parser-msp.md) | Письма → структура → МойСклад (SaaS) | — (по запросу) | Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, React, Vite, Docker |
 | [**TradeSystem**](./projects/trade-system.md) | Paper trading + AI agents + operator UI | Paper / local | Python, FastAPI, LangGraph, React, Vite, pytest, GitHub Actions |
 | [**Jobfinder**](./projects/jobfinder.md) | Telegram-заказы → LLM-фильтр → личное DM | — (нет публичного URL) | Python, Telegram Bot API, DeepSeek, NiceGUI, SQLite, GitHub Actions, Playwright |
@@ -30,11 +32,11 @@
 
 ## Карточки
 
-### 1. VibeBase
-Каталог vibe-code / AI-проектов с поиском, фильтрами и production-деплоем.  
-**Роль:** fullstack + деплой + UX.  
-**AI-практика:** продукт про vibe coding; CI/security/compliance доведены end-to-end.  
-**Demo:** https://vibehub-topaz.vercel.app · **исходники private**
+### 1. VibeBase / VibeHub
+Репозиторий начинался как каталог vibe-проектов, а сейчас это публичный сайт VibeHub (услуги, прайс, портфолио, FAQ) и Telegram-бот заявок `@VibeBase_bbbot`.  
+**Роль:** fullstack + деплой (Vercel + Railway) + UX.  
+**AI-практика:** Cursor ускоряет сборку; секреты, доступы и логи проверяю вручную, находки аудита оформляю PR.  
+**Сайт:** https://vibebase.vercel.app · **исходники private**
 
 ### 2. Parser MSP
 Бизнес-MVP: почта → AI-извлечение полей → заказ во внешней системе + кабинет.  
@@ -52,6 +54,7 @@
 Автопоиск фриланс-заказов в Telegram → LLM-проверка → личное DM с карточкой и черновиком отклика.  
 **Роль:** Python automation + AI-filter + NiceGUI ops + Actions cron.  
 **AI-практика:** DeepSeek скорит заказы и черновит отклик; отправка только владельцу (fail-closed).  
+**Это мой рабочий инструмент (pet/prod): клиентов и метрик конверсии нет.** Аудит собственного кода: найдены токен в логах и повторные уведомления, исправления подготовлены, часть находок в бэклоге.  
 **Нет публичного URL** · **исходники private** · walkthrough / invite по запросу
 
 ### 5. Aether VPN
@@ -71,7 +74,7 @@
 ## Как получить доступ глубже
 
 1. **Этот репозиторий / витрина** — публично, без кода продуктов.  
-2. **Live demo VibeBase** — без логина: https://vibehub-topaz.vercel.app  
+2. **Живой сайт VibeHub** — без логина: https://vibebase.vercel.app  
 3. **Zoom / screen share** — 15–20 мин walkthrough по любому из шести.  
 4. **Invite collaborator** (read) на конкретный private репо — временно, под NDA/по запросу.  
 5. **Test task** компании — предпочтительный формат «гипотеза → кликабельный результат».
