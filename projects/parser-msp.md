@@ -4,7 +4,7 @@
 
 ## Demo
 - **Live URL:** нет публичного URL в витрине (*деплой/доступ — по запросу*)  
-- **Исходники:** private (`paskal635-maker/parser-msp`) — walkthrough / invite / test task
+- **Исходники:** private — walkthrough / invite / test task
 
 ## Стек (названия)
 Python · FastAPI · SQLAlchemy · Alembic · PostgreSQL · Redis · React · Vite · Docker Compose · GitHub-related deploy docs (Timeweb)

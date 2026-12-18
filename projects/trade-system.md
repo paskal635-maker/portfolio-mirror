@@ -4,7 +4,7 @@
 
 ## Demo
 - **Режим:** paper / local operator glass (не публичный trading endpoint)  
-- **Исходники:** private (`paskal635-maker/trade-system`) — walkthrough / invite по запросу
+- **Исходники:** private — walkthrough / invite по запросу
 
 ## Стек (названия)
 Python · FastAPI · LangGraph · React · Vite · pytest · GitHub Actions

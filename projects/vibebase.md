@@ -1,10 +1,10 @@
 # VibeBase / VibeHub
 
-> Репозиторий `vibebase` начинался как каталог vibe-code проектов, а сейчас это публичный сайт VibeHub (услуги, прайс, портфолио, FAQ) и Telegram-бот для заявок `@VibeBase_bbbot`.
+> VibeBase начинался как каталог vibe-code проектов, а сейчас это публичный сайт VibeHub (услуги, прайс, портфолио, FAQ) и Telegram-бот для заявок `@VibeBase_bbbot`.
 
 ## Demo
 - **Production (VibeHub):** https://vibebase.vercel.app  
-- **Исходники:** private (`paskal635-maker/vibebase`) — по запросу walkthrough / invite
+- **Исходники:** private — по запросу walkthrough / invite
 
 ## Стек (названия)
 Next.js · React · TypeScript · Prisma · PostgreSQL · Docker · GitHub Actions · Vercel / Neon · aiogram 3 (бот) · Railway

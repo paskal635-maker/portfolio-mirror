@@ -4,7 +4,7 @@
 
 ## Demo
 - **Live URL:** нет публичного URL в витрине  
-- **Исходники:** private (`paskal635-maker/aether-vpn`) — walkthrough / invite по запросу
+- **Исходники:** private — walkthrough / invite по запросу
 
 ## Стек (названия)
 Rust · Tauri · React · Docker · Prometheus · Grafana · WireGuard
