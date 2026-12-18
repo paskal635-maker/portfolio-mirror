@@ -4,7 +4,7 @@
 
 ## Demo
 - **Live URL:** нет публичного URL (*локальная NiceGUI-панель + GitHub Actions cron*)  
-- **Исходники:** private (`paskal635-maker/jobfinder`) — walkthrough / invite по запросу
+- **Исходники:** private — walkthrough / invite по запросу
 
 ## Стек (названия)
 Python · Telegram Bot API · DeepSeek · NiceGUI · SQLite · GitHub Actions · Playwright · pytest · httpx
@@ -12,7 +12,7 @@ Python · Telegram Bot API · DeepSeek · NiceGUI · SQLite · GitHub Actions ·
 ## UI (описание без исходников)
 - Collector по расписанию: allow-list чатов → словарь/фильтр → LLM → SQLite  
 - Notifier шлёт карточки **только** владельцу; отклик пользователь отправляет вручную  
-- Локальная NiceGUI-панель: статус, заказы, секреты/config, логи DRY_RUN HEALTH
+- Локальная NiceGUI-панель: статус, заказы, конфиг, логи DRY_RUN HEALTH
 
 ## Роль автора
 Python automation + AI-filter + ops: collector/notifier, guardrails, Actions cron, локальная панель.

@@ -4,7 +4,7 @@
 
 ## Demo
 - **Live URL:** нет подтверждённого публичного URL в этом прогоне витрины  
-- **Исходники:** private (`paskal635-maker/meshatter`) — walkthrough / invite по запросу
+- **Исходники:** private — walkthrough / invite по запросу
 
 ## Стек (названия)
 libp2p · Vite · React · Docker
