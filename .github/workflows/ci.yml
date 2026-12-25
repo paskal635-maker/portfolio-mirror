@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Check local links, project cards, and secrets
+        run: |
+          python3 - <<'PY'
+          import re, subprocess, sys
+          from pathlib import Path
+          from urllib.parse import unquote, urlparse
+
+          root = Path(".").resolve()
+          errors = []
+          attr = re.compile(r"""(?:href|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
+          skip_scheme = {"http", "https", "mailto", "tel", "data", "javascript", "blob", "ftp"}
+
+          def local_url(url):
+              u = url.strip()
+              if not u or u.startswith(("#", "//")):
+                  return None
+              parsed = urlparse(u)
+              if parsed.scheme.lower() in skip_scheme:
+                  return None
+              path = unquote(parsed.path)
+              return path or None
+
+          def resolve(base, path):
+              target = (root / path.lstrip("/")) if path.startswith("/") else (base / path)
+              return target.resolve()
+
+          def html_pages():
+              pages = [root / "index.html"]
+              pages.extend(sorted((root / "projects").glob("*.html")))
+              return pages
+
+          for page in html_pages():
+              if not page.is_file():
+                  errors.append(f"missing page: {page.relative_to(root)}")
+                  continue
+              text = page.read_text(encoding="utf-8")
+              for match in attr.finditer(text):
+                  url = next(g for g in match.groups() if g is not None)
+                  path = local_url(url)
+                  if path is None:
+                      continue
+                  target = resolve(page.parent, path)
+                  try:
+                      target.relative_to(root)
+                  except ValueError:
+                      errors.append(f"missing local file: {page.relative_to(root)} -> {url}")
+                      continue
+                  if not target.exists():
+                      errors.append(f"missing local file: {page.relative_to(root)} -> {url}")
+
+          index = root / "index.html"
+          if index.is_file():
+              for match in attr.finditer(index.read_text(encoding="utf-8")):
+                  url = next(g for g in match.groups() if g is not None)
+                  path = local_url(url)
+                  if path is None:
+                      continue
+                  target = resolve(index.parent, path)
+                  try:
+                      rel = target.relative_to(root)
+                  except ValueError:
+                      continue
+                  if rel.parts[:1] == ("projects",) and rel.suffix.lower() in {".html", ".md"}:
+                      if not target.is_file():
+                          errors.append(f"missing project card: {url}")
+
+          listed = subprocess.check_output(["git", "ls-files", "-z"]).split(b"\0")
+          key_names = {"id_rsa", "id_dsa", "id_ecdsa", "id_ed25519"}
+          env_ok = {".env.example", ".env.sample", ".env.template"}
+          token_res = [
+              ("token", re.compile(r"ghp_[A-Za-z0-9]{20,}")),
+              ("token", re.compile(r"github_pat_[A-Za-z0-9_]{20,}")),
+              ("token", re.compile(r"gho_[A-Za-z0-9]{20,}")),
+              ("token", re.compile(r"ghu_[A-Za-z0-9]{20,}")),
+              ("token", re.compile(r"ghs_[A-Za-z0-9]{20,}")),
+              ("token", re.compile(r"ghr_[A-Za-z0-9]{20,}")),
+              ("token", re.compile(r"xox[baprs]-[A-Za-z0-9-]{10,}")),
+              ("token", re.compile(r"AKIA[0-9A-Z]{16}")),
+              ("token", re.compile(r"sk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}")),
+              ("token", re.compile(r"AIza[0-9A-Za-z_-]{20,}")),
+              ("token", re.compile(r"\b\d{8,12}:[A-Za-z0-9_-]{30,}\b")),
+          ]
+          begin, end = ("-" * 5) + "BEGIN ", "PRIVATE" + " KEY" + ("-" * 5)
+          for raw in listed:
+              if not raw:
+                  continue
+              rel = raw.decode()
+              path = root / rel
+              name = path.name
+              if name == ".env" or (name.startswith(".env.") and name not in env_ok):
+                  errors.append(f"secret-like file: {rel} (.env)")
+                  continue
+              if name in key_names or name.endswith(".p12") or name.endswith(".pfx"):
+                  errors.append(f"secret-like file: {rel} (private key)")
+                  continue
+              if not path.is_file():
+                  continue
+              data = path.read_bytes()
+              if begin.encode() in data and end.encode() in data:
+                  errors.append(f"secret-like content in {rel} (private key)")
+                  continue
+              try:
+                  text = data.decode("utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for kind, cre in token_res:
+                  if cre.search(text):
+                      errors.append(f"secret-like content in {rel} ({kind})")
+                      break
+
+          if errors:
+              print("CI failed:")
+              for item in errors:
+                  print(f"  {item}")
+              sys.exit(1)
+          print("CI passed: local links, project cards, and secret scan")
+          PY
