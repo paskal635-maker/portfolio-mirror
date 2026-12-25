@@ -2,7 +2,7 @@
 
 Публичная **витрина проектов** (не исходники).
 
-> **Честно про опыт:** коммерческого найма нет. Все проекты — собственные (pet и prod), собраны в Cursor с ручной проверкой секретов, доступов и логов. Метрики пользователей и точности AI не заявляются. Ищу удалённую полную занятость; связь — Telegram.
+> **Честно про опыт:** коммерческого найма нет. На витрине собственные проекты (pet и prod) и одно тестовое задание, собраны в Cursor с ручной проверкой секретов, доступов и логов. Метрики пользователей и точности AI не заявляются. Ищу удалённую полную занятость; связь — Telegram.
 
 Собираю MVP end-to-end (бэк + фронт + деплой) с Cursor и LLM, с обязательной проверкой сгенерированного кода: fail-closed на деньгах/LIVE, тесты, security review.
 
@@ -27,6 +27,7 @@
 | [**Jobfinder**](./projects/jobfinder.md) | Telegram-заказы → LLM-фильтр → личное DM | — (нет публичного URL) | Python, Telegram Bot API, DeepSeek, NiceGUI, SQLite, GitHub Actions, Playwright |
 | [**Aether VPN**](./projects/aether-vpn.md) | VPN / zero-trust: daemon, desktop GUI, web UI | — (нет публичного URL) | Rust, Tauri, React, Docker, Prometheus, Grafana, WireGuard |
 | [**Meshatter**](./projects/meshatter.md) | Локальный P2P-мессенджер | — (публичный URL не подтверждён) | libp2p, Vite, React, Docker |
+| [**Levin_test**](./projects/levin-test.md) | Тестовое задание: отчёт NovaSkill, бот и таблица. Не клиентский заказ | [Отчёт](https://unique-clafoutis-950c81.netlify.app) | HTML, CSS, JavaScript, Netlify, Telegram Bot API, Google Sheets |
 
 ---
 
@@ -69,13 +70,20 @@
 **AI-практика:** нишевый сетевой проект, не LLM-пайплайн.  
 **Публичный URL не подтверждён** · **исходники private** · карточка по инвентарю портфолио
 
+### 7. Levin_test
+Тестовое задание: интерактивный отчёт NovaSkill «Отчёт коммерческому директору», Telegram-бот `@iloyou2026777_bot` и Google Таблица.  
+**Роль:** Никита А. · отчёт, публикация без логина, бот и таблица.  
+**AI-практика:** страница собрана с Cursor и проверена в браузере: период, воронка, штат и модалка рекомендации.  
+**Это тестовое задание, не клиентский заказ и не коммерческий найм.** Цифры на карточке только с открытой страницы, клиентских метрик нет.  
+**Отчёт:** https://unique-clafoutis-950c81.netlify.app · **бот:** https://t.me/iloyou2026777_bot · **таблица:** https://docs.google.com/spreadsheets/d/1Zp8tIdzPIRBfsF0uED5WqXnXPjGizYUo7IoU_ZqnO5U
+
 ---
 
 ## Как получить доступ глубже
 
 1. **Этот репозиторий / витрина** — публично, без кода продуктов.  
 2. **Живой сайт VibeHub** — без логина: https://vibebase.vercel.app  
-3. **Zoom / screen share** — 15–20 мин walkthrough по любому из шести.  
+3. **Zoom / screen share** — 15–20 мин walkthrough по проектам витрины. Живой отчёт Levin_test открывается без логина.  
 4. **Invite collaborator** (read) на конкретный private репо — временно, под NDA/по запросу.  
 5. **Test task** компании — предпочтительный формат «гипотеза → кликабельный результат».
 
@@ -92,9 +100,9 @@
 
 ---
 
-HTML-карточки для клика с лендинга: [`projects/vibebase.html`](./projects/vibebase.html), [`projects/parser-msp.html`](./projects/parser-msp.html), [`projects/trade-system.html`](./projects/trade-system.html), [`projects/jobfinder.html`](./projects/jobfinder.html), [`projects/aether-vpn.html`](./projects/aether-vpn.html), [`projects/meshatter.html`](./projects/meshatter.html). Markdown-карточки сохранены.
+HTML-карточки для клика с лендинга: [`projects/vibebase.html`](./projects/vibebase.html), [`projects/parser-msp.html`](./projects/parser-msp.html), [`projects/trade-system.html`](./projects/trade-system.html), [`projects/jobfinder.html`](./projects/jobfinder.html), [`projects/aether-vpn.html`](./projects/aether-vpn.html), [`projects/meshatter.html`](./projects/meshatter.html), [`projects/levin-test.html`](./projects/levin-test.html). Markdown-карточки сохранены.
 
-Рабочие оболочки (локальный кликабельный демо-UI, не прод и не исходники): [`shells/vibebase.html`](./shells/vibebase.html), [`shells/parser-msp.html`](./shells/parser-msp.html), [`shells/trade-system.html`](./shells/trade-system.html), [`shells/jobfinder.html`](./shells/jobfinder.html), [`shells/aether-vpn.html`](./shells/aether-vpn.html), [`shells/meshatter.html`](./shells/meshatter.html). С лендинга — кнопка «Открыть оболочку». На карточках стоят реальные скриншоты: живой каталог VibeBase и кадры оболочек остальных проектов.
+Рабочие оболочки (локальный кликабельный демо-UI, не прод и не исходники): [`shells/vibebase.html`](./shells/vibebase.html), [`shells/parser-msp.html`](./shells/parser-msp.html), [`shells/trade-system.html`](./shells/trade-system.html), [`shells/jobfinder.html`](./shells/jobfinder.html), [`shells/aether-vpn.html`](./shells/aether-vpn.html), [`shells/meshatter.html`](./shells/meshatter.html). С лендинга — кнопка «Открыть оболочку». На карточках стоят реальные скриншоты: живой каталог VibeBase, живой отчёт Levin_test и кадры оболочек остальных проектов.
 
 Демо-приложения: [`demos/pulseboard`](./demos/pulseboard/) — PulseBoard, тёмная демо-доска заказов на вымышленных данных (Vite, деплой на Vercel с root dir `demos/pulseboard`).
 
